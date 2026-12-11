@@ -115,7 +115,9 @@ async function setup(config){
       }
       if(owner!==visibleOwner)openResume(owner,{
         fullName:user.displayName||'',email:user.emailVerified?user.email||'':'',
-        phone:result.signInProvider==='phone'?user.phoneNumber:''
+        phone:result.signInProvider==='phone'?user.phoneNumber:'',
+        photoUrl:result.signInProvider==='google.com'?
+          user.providerData?.find(provider=>provider.providerId==='google.com')?.photoURL||user.photoURL:null
       });
       visibleOwner=owner;
       if(config.databaseURL&&!cloud)cloud=initCloud();

@@ -1,8 +1,9 @@
 /* Mentor resume editor and the supplied sixteen template renderers. */
 import {createIndustryEditor} from './industry-editor.js';
 import {stopGuidance} from './industry-controls.js';
+import {createPhotoEditor,normalizeImportedPhoto,photoBytes} from './photo-editor.js';
 import {PROFILE_FIELDS,EXTRA_ROW_FIELDS,migrateIndustryDraft,latestFirst,displayedMonth,
-  incompleteLanguages,monthKey} from './industry-model.js';
+  educationDetails,scoreNotation,invalidEducationScore,incompleteLanguages,monthKey} from './industry-model.js';
 
 const defaultData = {
   fullName: '',
@@ -23,6 +24,7 @@ const defaultData = {
   languages: '',
   projects: [],
   department:'',
+  currentDepartment:'',
   targetTitle:'',
   experienceLevel:'',
   experienceYears:'',
@@ -41,6 +43,7 @@ let data = structuredClone(defaultData);
 let owner = null;
 let profile = null;
 let saveWarning = false;
+let draftVersion=0;
 const language = (english, hindi) => document.documentElement.lang === 'hi' ? hindi : english;
 const themeKey = 'mentor-resume-theme';
 const draftKey = uid => 'mentor-resume-draft:v52:' + uid;
@@ -58,8 +61,16 @@ const industry=createIndustryEditor({
   notify:(english,hindi,error)=>showToast(language(english,hindi),error),
   stepChanged:showStep
 });
+const photograph=createPhotoEditor({
+  getDraft:()=>data,
+  getPhotoUrl:()=>profile?.photoUrl,
+  hasOwner:()=>Boolean(owner),
+  changed:()=>{saveData();renderResume();}
+});
 
 function refreshForm() {
+  draftVersion++;
+  photograph.reset();
   renderCertificationList();
   populateForm();
   industry.refresh();
@@ -82,7 +93,7 @@ export function clearResume() {
   clearTimeout(toastTimer);
   $('#toast').classList.remove('show');
   $('#toast').textContent = '';
-  $('#photoInput').value = $('#importJsonInput').value = '';
+  $('#importJsonInput').value = '';
   refreshForm();
   $('#resumePaper').replaceChildren();
 }
@@ -90,7 +101,9 @@ export function clearResume() {
 export function snapshotResumeDraft(uid) {
   if (owner !== uid) throw new Error('Account changed');
   collectFormData();
-  return JSON.stringify(validateDraft(data));
+  const copy=validateDraft(data);
+  if(!copy.includePhoto)copy.photoData=null;
+  return JSON.stringify(copy);
 }
 
 export function restoreResumeDraft(uid, serialized) {
@@ -140,20 +153,6 @@ function validateStrings(value, fields) {
   return result;
 }
 
-function photoBytes(value) {
-  if (typeof value !== 'string' || value.length > 2900000) throw new Error('Photo too large');
-  const match = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);
-  if (!match) throw new Error('Unsupported photo');
-  const bytes = Uint8Array.from(atob(match[2]), char => char.charCodeAt(0));
-  const type = match[1];
-  const sig = String.fromCharCode(...bytes.slice(0,12));
-  const valid = type === 'jpeg' ? bytes[0]===255 && bytes[1]===216 && bytes[2]===255
-    : type === 'png' ? sig.startsWith('\x89PNG\r\n\x1a\n')
-    : sig.startsWith('RIFF') && sig.slice(8,12)==='WEBP';
-  if (!valid || bytes.length>2*1024*1024) throw new Error('Invalid photo');
-  return new Blob([bytes], {type:'image/'+type});
-}
-
 function validateDraft(value) {
   if (!isObject(value)) throw new Error('Invalid draft');
   const next = { ...structuredClone(defaultData), ...validateStrings(value, lengths) };
@@ -170,7 +169,7 @@ function validateDraft(value) {
   next.template = value.template ?? 'ats';
   if (value.photoData != null) {
     photoBytes(value.photoData);
-    if (next.includePhoto) next.photoData = value.photoData;
+    next.photoData = value.photoData;
   }
   return migrateIndustryDraft(value,{...next,...validateStrings(value,PROFILE_FIELDS)});
 }
@@ -196,34 +195,8 @@ function saveData() {
   }
 }
 
-function readFile(file) {
-  return new Promise((resolve,reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-async function normalizePhoto(blob) {
-  const bitmap = await createImageBitmap(blob);
-  try {
-    if (!bitmap.width || !bitmap.height || bitmap.width*bitmap.height>24000000) throw new Error('Image dimensions');
-    const scale = Math.min(1,600/Math.max(bitmap.width,bitmap.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(bitmap.width*scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height*scale));
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#fff';
-    context.fillRect(0,0,canvas.width,canvas.height);
-    context.drawImage(bitmap,0,0,canvas.width,canvas.height);
-    return canvas.toDataURL('image/jpeg',0.86);
-  } finally { bitmap.close(); }
-}
-
 function collectFormData() {
   data.fullName = $('#fullName')?.value || '';
-  data.jobTitle = $('#jobTitle')?.value || '';
   data.email = $('#email')?.value || '';
   data.phone = $('#phone')?.value || '';
   data.location = $('#location')?.value || '';
@@ -236,22 +209,15 @@ function collectFormData() {
 
 function populateForm() {
   $('#fullName').value = data.fullName;
-  $('#jobTitle').value = data.jobTitle;
   $('#email').value = data.email;
   $('#phone').value = data.phone;
   $('#location').value = data.location;
   $('#linkedin').value = data.linkedin;
   $('#portfolio').value = data.portfolio;
-  $('#includePhoto').checked = data.includePhoto;
   $('#summary').value = data.summary;
   $('#compactSpacing').checked = data.compact;
-
-  $('#photoUploadArea').classList.toggle('hidden', !data.includePhoto);
-  $('#photoPreview').classList.toggle('hidden', !data.photoData);
-  if (data.photoData) $('#photoImg').src = data.photoData;
-  else $('#photoImg').removeAttribute('src');
   $('#templateSelect').value = data.template;
-
+  photograph.sync();
   updateSummaryCount();
 }
 
@@ -344,27 +310,27 @@ function renderResume() {
     paper.classList.add('template-twocolumn');
     paper.innerHTML = renderTwoColumn();
   } else if (tpl === 'creative' || tpl === 'modern') {
-    paper.innerHTML = renderCreative();
+    paper.innerHTML = renderHeaderLayout(tpl,true);
   } else {
-    paper.innerHTML = renderSingleColumn();
+    paper.innerHTML = renderHeaderLayout(tpl);
   }
 }
 
 function contactItems() {
   const items = [];
-  if (data.email) items.push(`<span><i class="fas fa-envelope"></i> ${esc(data.email)}</span>`);
-  if (data.phone) items.push(`<span><i class="fas fa-phone"></i> ${esc(data.phone)}</span>`);
-  if (data.location) items.push(`<span><i class="fas fa-map-marker-alt"></i> ${esc(data.location)}</span>`);
-  if (data.linkedin) items.push(`<span><i class="fab fa-linkedin"></i> ${esc(data.linkedin.replace(/^https?:\/\//, ''))}</span>`);
-  if (data.portfolio) items.push(`<span><i class="fas fa-globe"></i> ${esc(data.portfolio.replace(/^https?:\/\//, ''))}</span>`);
-  return items.join('');
+  if (data.email) items.push(data.email);
+  if (data.phone) items.push(data.phone);
+  if (data.location) items.push(data.location);
+  if (data.linkedin) items.push(data.linkedin.replace(/^https?:\/\//, ''));
+  if (data.portfolio) items.push(data.portfolio.replace(/^https?:\/\//, ''));
+  return items.map((item,index)=>`<span>${index?'· ':''}${esc(item)}</span>`).join('');
 }
 
 function photoHTML() {
   if (data.includePhoto && data.photoData) {
-    return `<div class="photo-wrap"><img src="${data.photoData}" alt="${output('Photo','फ़ोटो')}" /></div>`;
+    return `<div class="photo-wrap"><img src="${data.photoData}" alt="${output('Professional photograph','प्रोफेशनल फोटो')}" /></div>`;
   }
-  return '<div class="photo-wrap"></div>';
+  return '';
 }
 
 const output=(english,hindi)=>data.outputLanguage==='hi'?hindi:english;
@@ -413,20 +379,22 @@ function experienceSection() {
 }
 
 function educationSection() {
-  const items = data.education.filter(hasContent);
+  const items=data.education.map(row=>({row,...educationDetails(row),score:scoreNotation(row,data.outputLanguage==='hi')}))
+    .filter(({row,institution,specialization,score})=>institution.length||specialization||score||[row.degree,row.year,row.start,row.end,row.details].some(value=>value.trim()));
   if (!items.length) return '';
   return `
     <div class="section">
       <div class="section-title">${output('Education','शिक्षा')}</div>
-      ${items.map(e => `
+      ${items.map(({row:e,institution,specialization,score}) => `
         <div class="item">
           <div class="item-header">
             <div>
-              <div class="item-title">${[e.degree,e.specialization].filter(Boolean).map(esc).join(' · ')}</div>
-              <div class="item-subtitle">${[e.school,e.board,e.university,e.location,e.state].filter(Boolean).map(esc).join(' · ')}</div>
+              <div class="item-title">${[e.degree,specialization].filter(Boolean).map(esc).join(' · ')}</div>
+              <div class="item-subtitle">${institution.map(esc).join(' · ')}</div>
             </div>
             <div class="item-date">${e.year?esc(e.year):[e.start,e.end].filter(Boolean).map(esc).join(' – ')}</div>
           </div>
+          ${score?`<div class="item-desc">${esc(score)}</div>`:''}
           ${e.details ? `<div class="item-desc">${esc(e.details)}</div>` : ''}
         </div>
       `).join('')}
@@ -464,21 +432,19 @@ function skillsSection(forSidebar = false) {
   if (forSidebar) {
     let html = '';
     if (tech.length) {
-      html += `<div class="sidebar-section"><div class="sidebar-title">${techLabel}</div>${tech.map(s => `<div class="skill-tag">${esc(s)}</div>`).join('')}</div>`;
+      html += `<div class="sidebar-section"><div class="sidebar-title">${techLabel}</div><div class="skills-copy">${tech.map(esc).join(' · ')}</div></div>`;
     }
     if (soft.length) {
-      html += `<div class="sidebar-section"><div class="sidebar-title">${softLabel}</div>${soft.map(s => `<div class="skill-tag">${esc(s)}</div>`).join('')}</div>`;
+      html += `<div class="sidebar-section"><div class="sidebar-title">${softLabel}</div><div class="skills-copy">${soft.map(esc).join(' · ')}</div></div>`;
     }
     if (langs.length) {
-      html += `<div class="sidebar-section"><div class="sidebar-title">${langLabel}</div>${langs.map(s => `<div class="skill-tag">${esc(s)}</div>`).join('')}</div>`;
+      html += `<div class="sidebar-section"><div class="sidebar-title">${langLabel}</div><div class="skills-copy">${langs.map(esc).join(' / ')}</div></div>`;
     }
     return html;
   }
 
   const skillGroup = (title, skills) => skills.length ?
-    `<div class="section"><div class="section-title">${title}</div><div class="skills-list">
-      ${skills.map(skill => `<span class="skill-tag">${esc(skill)}</span>`).join('')}
-    </div></div>` : '';
+    `<div class="section"><div class="section-title">${title}</div><div class="skills-copy">${skills.map(esc).join(' · ')}</div></div>` : '';
   const languages = langs.length ?
     `<div class="section"><div class="section-title">${langLabel}</div><div class="item-desc">${langs.map(esc).join(' / ')}</div></div>` : '';
   return skillGroup(techLabel,tech)+skillGroup(softLabel,soft)+languages;
@@ -510,7 +476,24 @@ function projectsSection() {
 }
 
 
-function renderSingleColumn() {
+const sectionOrder={
+  default:['summary','experience','education','skills','certifications','projects'],
+  executive:['summary','projects','experience','skills','education','certifications'],
+  classic:['summary','experience','education','certifications','skills','projects'],
+  fresher:['summary','education','skills','projects','experience','certifications'],
+  manager:['summary','experience','projects','skills','certifications','education'],
+  academic:['education','projects','summary','experience','certifications','skills'],
+  modern:['summary','skills','experience','projects','education','certifications'],
+  creative:['summary','projects','skills','experience','education','certifications'],
+  elegant:['summary','experience','projects','education','skills','certifications'],
+  compact:['summary','skills','experience','education','certifications','projects'],
+  navy:['experience','summary','skills','education','projects','certifications'],
+  timeline:['experience','education','projects','summary','skills','certifications']
+};
+function renderHeaderLayout(template,hasBody=false) {
+  const sections={summary:summarySection(),experience:experienceSection(),education:educationSection(),
+    skills:skillsSection(),certifications:certSection(),projects:projectsSection()};
+  const body=(sectionOrder[template]||sectionOrder.default).map(section=>sections[section]).join('');
   return `
     <div class="header">
       ${photoHTML()}
@@ -520,33 +503,7 @@ function renderSingleColumn() {
         <div class="header-contact">${contactItems()}</div>
       </div>
     </div>
-    ${summarySection()}
-    ${experienceSection()}
-    ${educationSection()}
-    ${certSection()}
-    ${skillsSection(false)}
-    ${projectsSection()}
-  `;
-}
-
-function renderCreative() {
-  return `
-    <div class="header">
-      ${photoHTML()}
-      <div class="header-text">
-        <h1 class="header-name">${esc(data.fullName)}</h1>
-        ${headline()}
-        <div class="header-contact">${contactItems()}</div>
-      </div>
-    </div>
-    <div class="body">
-      ${summarySection()}
-      ${experienceSection()}
-      ${educationSection()}
-      ${certSection()}
-      ${skillsSection(false)}
-      ${projectsSection()}
-    </div>
+    ${hasBody?`<div class="body">${body}</div>`:body}
   `;
 }
 
@@ -632,19 +589,20 @@ function previewMode(show) {
 
 async function importResume(file) {
   const uid = owner;
+  const version=draftVersion;
   if (!uid || !file) return;
   try {
     if (file.size > 3500000) throw new Error('Size');
     const next = validateDraft(JSON.parse(await file.text()));
-    if (next.photoData) next.photoData = await normalizePhoto(photoBytes(next.photoData));
-    if (owner !== uid) return;
+    if (next.photoData) next.photoData = await normalizeImportedPhoto(next.photoData);
+    if (owner !== uid || draftVersion!==version) return;
     if (!confirm(language('Replace the current draft with this JSON backup?','मौजूदा ड्राफ़्ट की जगह यह JSON बैकअप खोलें?'))) return;
     data = next;
     refreshForm();
     saveData();
     showToast(language('Resume imported.','रिज़्यूमे इम्पोर्ट किया गया।'));
   } catch {
-    if (owner===uid) showToast(language('This JSON backup could not be read.','यह JSON बैकअप पढ़ा नहीं जा सका।'),true);
+    if (owner===uid&&draftVersion===version) showToast(language('This JSON backup could not be read.','यह JSON बैकअप पढ़ा नहीं जा सका।'),true);
   }
 }
 
@@ -661,6 +619,13 @@ function exportResume() {
 let pdfDownloadActive=false;
 async function downloadResume() {
   if (!owner || pdfDownloadActive) return;
+  if(data.education.some(invalidEducationScore)){
+    previewMode(false);
+    showStep(4);
+    showToast(language('Review the education score and its maximum scale before downloading.',
+      'डाउनलोड करने से पहले शिक्षा के प्राप्तांक और उसके अधिकतम स्केल की जाँच करें।'),true);
+    return;
+  }
   if(incompleteLanguages(data)){
     previewMode(false);
     showStep(5);
@@ -677,6 +642,8 @@ async function downloadResume() {
   }
   pdfDownloadActive=true;
   const actor=owner;
+  const version=draftVersion;
+  const current=()=>owner===actor&&draftVersion===version;
   const buttons=[$('#printBtn'),$('#mobilePrintBtn')];
   for(const button of buttons){
     button.disabled=true;
@@ -687,7 +654,7 @@ async function downloadResume() {
     renderResume();
     const snapshot=$('#resumePaper').cloneNode(true);
     const {makeResumePdf}=await import('./pdf-export.js');
-    const file=await makeResumePdf(snapshot,()=>owner===actor);
+    const file=await makeResumePdf(snapshot,current);
     if(!file)return;
     const url=URL.createObjectURL(file);
     const link=document.createElement('a');
@@ -699,7 +666,7 @@ async function downloadResume() {
     // Give the browser time to start reading the file on mobile.
     setTimeout(()=>URL.revokeObjectURL(url),60000);
   } catch {
-    if(owner===actor)showToast(language('Could not download the PDF. Please try again.','PDF डाउनलोड नहीं हो सका। फिर कोशिश करें।'),true);
+    if(current())showToast(language('Could not download the PDF. Please try again.','PDF डाउनलोड नहीं हो सका। फिर कोशिश करें।'),true);
   } finally {
     pdfDownloadActive=false;
     for(const button of buttons){
@@ -748,28 +715,9 @@ function bindEvents() {
     if (field==='summary') updateSummaryCount();
     saveData(); renderResume();
   });
-  $('#includePhoto').addEventListener('change',()=>{
-    if (!$('#includePhoto').checked) { data.photoData=null; $('#photoInput').value=''; }
-    collectFormData(); populateForm(); saveData(); renderResume();
-  });
-  $('#photoInput').addEventListener('change',async event=>{
-    const file=event.target.files[0], uid=owner;
-    if (!file || !uid) return;
-    try {
-      if (file.size>2*1024*1024 || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('Format');
-      const image=await normalizePhoto(photoBytes(await readFile(file)));
-      if (uid!==owner || !$('#includePhoto').checked) return;
-      data.photoData=image; populateForm(); saveData(); renderResume();
-    } catch {
-      if (uid===owner) showToast(language('Choose a valid JPEG, PNG or WebP photo under 2 MB.',
-        '2 MB से छोटी वैध JPEG, PNG या WebP फ़ोटो चुनें।'),true);
-    } finally { if (uid===owner) event.target.value=''; }
-  });
-  $('#removePhoto').addEventListener('click',()=>{
-    data.photoData=null; populateForm(); saveData(); renderResume();
-  });
   $('#templateSelect').addEventListener('change',event=>{
     if (templates.has(event.target.value)) data.template=event.target.value;
+    photograph.sync();
     saveData(); renderResume();
   });
   $('#compactSpacing').addEventListener('change',()=>{ saveData(); renderResume(); });
@@ -789,7 +737,6 @@ function bindEvents() {
     try { localStorage.removeItem(draftKey(owner)); }
     catch { return showToast(language('The browser could not clear the saved draft.','ब्राउज़र सहेजा गया ड्राफ़्ट मिटा नहीं सका।'),true); }
     data=structuredClone(defaultData);
-    $('#photoInput').value='';
     refreshForm();
     showToast(language('Draft cleared.','ड्राफ़्ट मिटा दिया गया।'));
   });

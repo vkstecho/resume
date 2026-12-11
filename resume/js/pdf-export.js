@@ -68,7 +68,8 @@ function measureLines(paper){
         if(/[\uD800-\uDBFF]/.test(node.data.charAt(end-1))) end++;
       }
       const copy=node.data.slice(offset,end).trim();
-      if(copy)lines.push({copy,size,x:rect.left-box.left,top:rect.top-box.top,bottom:rect.bottom-box.top});
+      // Font overhang can put the first visible line fractionally above the paper.
+      if(copy)lines.push({copy,size,x:rect.left-box.left,top:Math.max(0,rect.top-box.top),bottom:rect.bottom-box.top});
       offset=end;
     }
   }
@@ -80,17 +81,19 @@ function pageRanges(paper,lines){
   const height=Math.ceil(paper.getBoundingClientRect().height);
   const ranges=[];
   const base=paper.getBoundingClientRect().top;
-  const blocks=[...lines,...Array.from(paper.querySelectorAll('img,.section-title,.item-header'),node=>{
+  const blocks=[...lines,...Array.from(paper.querySelectorAll('.photo-wrap,.section-title,.item-header'),node=>{
     const rect=node.getBoundingClientRect();
-    return {top:rect.top-base,bottom:rect.bottom-base+7};
+    const firstLine=node.matches('.section-title')&&lines.find(line=>line.top>=rect.bottom-base&&line.top<rect.bottom-base+32);
+    return {top:rect.top-base,bottom:firstLine?firstLine.bottom:rect.bottom-base};
   })];
   for(let start=0;start<height;){
     const end=Math.min(start+available,height);
     let safe=end;
     if(end<height){
       while(true){
-        const next=blocks.reduce((earliest,block)=>block.top<safe && block.bottom>safe?Math.min(earliest,Math.floor(block.top)):earliest,safe);
-        if(next===safe || next<end-160)break;
+        const next=blocks.reduce((earliest,block)=>block.top>start&&block.top<safe&&block.bottom>safe?
+          Math.min(earliest,Math.max(start+1,Math.floor(block.top))):earliest,safe);
+        if(next===safe)break;
         safe=next;
       }
     }
@@ -112,7 +115,12 @@ export async function makeResumePdf(paper,isCurrent){
   stage.append(paper);
   document.body.append(stage);
   try{
-    await document.fonts.ready;
+    const photographs=Array.from(paper.querySelectorAll('.photo-wrap img'));
+    await Promise.all([document.fonts.ready,...photographs.map(image=>image.decode().catch(()=>{
+      image.closest('.photo-wrap')?.remove();
+      paper.classList.remove('with-photo');
+    }))]);
+    if(!isCurrent())return null;
     const lines=measureLines(paper);
     const pages=pageRanges(paper,lines);
     const width=paper.getBoundingClientRect().width;

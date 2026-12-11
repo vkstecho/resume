@@ -64,20 +64,62 @@
         <div id="industryCareer" class="resume-industry-grid"></div>
         <h2 data-hi="संपर्क जानकारी">Contact details</h2>
         <button type="button" id="resumePrefill" data-hi="मेरे खाते की जानकारी भरें">Use my account details</button>
+        <div id="industryActual" class="resume-industry-grid"></div>
         <div class="resume-fields">
           <label><span data-hi="पूरा नाम">Full name</span><input id="fullName" class="form-input" autocomplete="name" maxlength="120"></label>
-          <label><span data-hi="वर्तमान या अंतिम वास्तविक पद">Current or last actual designation</span><input id="jobTitle" class="form-input" maxlength="120"></label>
           <label><span data-hi="ईमेल">Email</span><input id="email" type="email" class="form-input" autocomplete="email" maxlength="254"></label>
           <label><span data-hi="फ़ोन">Phone</span><input id="phone" type="tel" class="form-input" autocomplete="tel" maxlength="40"></label>
           <label><span data-hi="शहर">City</span><input id="location" class="form-input" autocomplete="address-level2" maxlength="120"></label>
           <label><span>LinkedIn</span><input id="linkedin" class="form-input" maxlength="300"></label>
           <label><span data-hi="पोर्टफ़ोलियो">Portfolio</span><input id="portfolio" class="form-input" maxlength="300"></label>
         </div>
-        <label class="resume-option"><input type="checkbox" id="includePhoto"><span data-hi="वैकल्पिक फ़ोटो जोड़ें">Include an optional photo</span></label>
-        <div id="photoUploadArea" class="hidden">
-          <label><span data-hi="JPEG, PNG या WebP (2 MB तक)">JPEG, PNG or WebP (up to 2 MB)</span><input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp"></label>
-          <div id="photoPreview" class="hidden"><img id="photoImg" alt="Selected photograph"><button type="button" id="removePhoto" data-hi="फ़ोटो हटाएँ">Remove photo</button></div>
-        </div>
+        <fieldset class="resume-photo-section" aria-describedby="resumePhotoGuidance">
+          <legend data-hi="प्रोफेशनल फोटो">Professional photograph</legend>
+          <div id="resumePhotoGuidance"></div>
+          <div class="resume-photo-modes">
+            <label class="resume-option"><input type="radio" name="resume-photo-mode" id="excludePhoto" checked><span data-hi="बिना फोटो का रिज़्यूमे">Resume without photograph</span></label>
+            <label class="resume-option"><input type="radio" name="resume-photo-mode" id="includePhoto"><span data-hi="फोटो के साथ रिज़्यूमे">Resume with photograph</span></label>
+          </div>
+          <p id="resumePhotoAts" class="resume-muted" data-hi="ATS के लिए बिना फोटो वाला रिज़्यूमे बेहतर है।">For ATS, a photo-free résumé is recommended.</p>
+          <div id="photoUploadArea" hidden>
+            <div class="resume-photo-actions">
+              <button type="button" id="choosePhoto" data-hi="डिवाइस से फोटो चुनें">Upload photograph</button>
+              <button type="button" id="takePhoto" data-hi="कैमरे से फोटो लें">Use camera</button>
+              <button type="button" id="googlePhoto" data-hi="Google खाते की फोटो चुनें" hidden>Use Google profile photo</button>
+              <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+              <input type="file" id="cameraPhotoInput" accept="image/jpeg,image/png,image/webp" capture="user" hidden>
+            </div>
+            <p class="resume-muted" data-hi="JPEG, PNG या WebP · 15 MB तक। फोटो इसी डिवाइस पर काटकर छोटी की जाती है।">JPEG, PNG or WebP · Up to 15 MB. Cropping and compression take place on this device.</p>
+          </div>
+          <div id="photoPreview" hidden>
+            <img id="photoImg" alt="" width="56" height="72">
+            <div class="resume-photo-actions">
+              <button type="button" id="editPhoto" data-hi="फोटो ठीक करें">Adjust photo</button>
+              <button type="button" id="removePhoto" data-hi="फोटो हटाएँ">Remove photo</button>
+            </div>
+          </div>
+          <p id="photoCloudNote" class="resume-muted" hidden data-hi="JSON बैकअप में सहेजी हुई फोटो शामिल रहती है। फोटो चालू हो तो क्लाउड कॉपी सहेजने पर भी वह शामिल होगी। किसी पुरानी क्लाउड कॉपी से फोटो हटाने के लिए उसे अपडेट करें या मिटाएँ।">JSON backups include your saved photo. Saving a cloud copy includes the photo when it is enabled. To remove a photo from an earlier cloud copy, update or delete that copy.</p>
+          <p id="resumePhotoStatus" class="resume-photo-status" role="status"></p>
+          <div id="resumePhotoCrop" class="resume-photo-crop" hidden>
+            <h3 tabindex="-1" id="resumePhotoCropTitle" data-hi="पोर्ट्रेट का फ्रेम तय करें">Frame your portrait</h3>
+            <div class="resume-photo-workspace">
+              <canvas id="resumePhotoCanvas" width="350" height="450" aria-hidden="true"></canvas>
+              <div class="resume-photo-adjustments">
+                <label><span data-hi="ज़ूम">Zoom</span><input id="resumePhotoZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+                <label><span data-hi="दाएँ या बाएँ खिसकाएँ">Move left or right</span><input id="resumePhotoX" type="range" min="-1" max="1" step="0.01" value="0"></label>
+                <label><span data-hi="ऊपर या नीचे खिसकाएँ">Move up or down</span><input id="resumePhotoY" type="range" min="-1" max="1" step="0.01" value="0"></label>
+                <div class="resume-photo-actions">
+                  <button type="button" id="resumePhotoRotate" data-hi="90° घुमाएँ">Rotate 90°</button>
+                  <button type="button" id="resumePhotoReset" data-hi="फ्रेम रीसेट करें">Reset crop</button>
+                </div>
+              </div>
+            </div>
+            <div class="resume-photo-actions resume-photo-commit">
+              <button type="button" class="resume-primary" id="resumePhotoApply" data-hi="फोटो सहेजें">Save photo</button>
+              <button type="button" id="resumePhotoCancel" data-hi="रद्द करें">Cancel</button>
+            </div>
+          </div>
+        </fieldset>
       </section>
       <section id="step-2" class="wizard-step hidden">
         <div id="industrySummary" class="resume-actions"></div>

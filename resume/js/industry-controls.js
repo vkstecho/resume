@@ -39,7 +39,7 @@ const normalize=value=>value.normalize('NFKC').toLowerCase().trim();
 export const optionsFor=(options,query)=>options.map(item=>typeof item==='string'?{value:item}:item)
   .filter(item=>[item.value,item.hi,...(item.aliases||[])].some(value=>value&&normalize(value).includes(normalize(query))));
 
-export function searchField(en,hi,value,set,{options,onPick,hint,free=true,max=150,onError,onFocus}){
+export function searchField(en,hi,value,set,{options,onPick,hint,free=true,max=150,limit=22,onError,onFocus}){
   const {wrap,input}=field(en,hi,value,set,{max});
   const id='resume-options-'+(++optionId);
   wrap.classList.add('resume-choice');
@@ -72,7 +72,7 @@ export function searchField(en,hi,value,set,{options,onPick,hint,free=true,max=1
     try {
       const result=typeof options==='function'?await options(query):optionsFor(options,query);
       if(version!==request||!input.isConnected)return;
-      found=result.slice(0,22);
+      found=result.slice(0,limit);
       active=-1;
       list.replaceChildren();
       if(!found.length){close();return;}

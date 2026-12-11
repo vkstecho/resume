@@ -1,7 +1,8 @@
-import {DEPARTMENTS, LANGUAGES, PROFICIENCIES, INTERESTS, rankedQualifications, SPECIALIZATIONS,
-  STATES, CITIES, INSTITUTIONS, BOARDS, UNIVERSITIES, departmentFor, clean} from './career-catalog.js';
+import {DEPARTMENTS, LANGUAGES, PROFICIENCIES, INTERESTS, departmentFor, clean} from './career-catalog.js';
 import {action,copy,dropdown,field,guidance,label,node,optionsFor,searchField,stopGuidance} from './industry-controls.js';
 import {emptyEducation,emptyExperience,emptyProject,experienceLevels,latestFirst,monthKey,recommendationFor,suggestSummary} from './industry-model.js';
+import {responsibilitiesFor} from './role-responsibilities.js';
+import {buildEducationFields} from './education-editor.js';
 
 const steps=[
   ['Choose a target role, then add your current designation and the contact details you want employers to see.',
@@ -75,12 +76,20 @@ export function createIndustryEditor({getDraft,edited,notify,stepChanged}){
           designation.refresh();
         }
       },{options:choices,free:false});
-    const years=field('Total experience in years','कुल अनुभव (वर्ष)',data.experienceYears,fieldSet(data,'experienceYears'),{max:30});
+    const years=field('Total years if employment dates are unavailable','नौकरी की तारीखें उपलब्ध न हों तो कुल वर्ष',data.experienceYears,fieldSet(data,'experienceYears'),{max:30});
     years.input.inputMode='decimal';
     host.replaceChildren(dep.wrap,subsidiary.wrap,designation.wrap,
       dropdown('Experience level','अनुभव का स्तर',data.experienceLevel,experienceLevels,fieldSet(data,'experienceLevel')),
       years.wrap,dropdown('Resume output language','रिज़्यूमे की भाषा',data.outputLanguage,
         [['en','English','अंग्रेज़ी'],['hi','Hindi','हिंदी']],fieldSet(data,'outputLanguage')));
+    const actualTitle=searchField('Current or last actual designation','वर्तमान या अंतिम वास्तविक पद',data.jobTitle,
+      fieldSet(data,'jobTitle'),{options:q=>searchRoles(data.currentDepartment,q),max:120});
+    actualTitle.input.id='jobTitle';
+    const actualDepartment=searchField('Current or last department','वर्तमान या अंतिम विभाग',data.currentDepartment,value=>{
+      setProfile('currentDepartment',value);
+      actualTitle.refresh();
+    },{options:deptChoices(DEPARTMENTS),limit:23});
+    $('industryActual').replaceChildren(actualDepartment.wrap,actualTitle.wrap);
   }
 
   function summary(){
@@ -128,6 +137,71 @@ export function createIndustryEditor({getDraft,edited,notify,stepChanged}){
     });
   };
   const plantName=plant=>[plant.city,plant.state].filter(Boolean).join(', ');
+  function responsibilitySuggestions(row,textarea){
+    const details=node('details',{class:'resume-writing-tips resume-responsibility-suggestions'});
+    const heading=copy(node('summary'),'Suggested responsibilities','ज़िम्मेदारियों के सुझाव');
+    const list=node('div',{class:'resume-responsibility-list'});
+    const all=node('input',{type:'checkbox'});
+    const confirm=node('input',{type:'checkbox'});
+    const pickAll=node('label',{class:'resume-option'});
+    const confirmLabel=node('label',{class:'resume-option'});
+    pickAll.append(all,copy(node('span'),'Select all','सभी चुनें'));
+    confirmLabel.append(confirm,copy(node('span'),'These selected responsibilities reflect my actual experience.','चुनी हुई ज़िम्मेदारियाँ मेरे वास्तविक अनुभव से मेल खाती हैं।'));
+    let suggestions=[],boxes=[];
+    let roleKey;
+    const update=()=>{
+      all.checked=boxes.length>0&&boxes.every(box=>box.checked);
+      all.indeterminate=!all.checked&&boxes.some(box=>box.checked);
+      add.disabled=!confirm.checked||!boxes.some(box=>box.checked);
+    };
+    const add=action('Add selected responsibilities','चुनी हुई ज़िम्मेदारियाँ जोड़ें',()=>{
+      if(!confirm.checked)return;
+      const hi=getDraft().outputLanguage==='hi';
+      const existing=new Set(row.responsibilities.split(/\r?\n/).map(value=>value.trim().replace(/^[•*-]\s*/, '')));
+      const toAdd=suggestions.filter((_entry,index)=>boxes[index].checked)
+        .filter(pair=>!pair.some(value=>existing.has(value))).map(pair=>pair[Number(hi)]);
+      if(toAdd.length){
+        const combined=[row.responsibilities.trimEnd(),...toAdd].filter(Boolean).join('\n');
+        if(combined.length>8000){
+          notify('The responsibilities field would exceed its limit. Add fewer suggestions.',
+            'ज़िम्मेदारियों की सीमा पार हो जाएगी। कम सुझाव जोड़ें।',true);
+          return;
+        }
+        textarea.value=combined;
+        textarea.dispatchEvent(new Event('input'));
+      }
+      for(const box of boxes)box.checked=false;
+      confirm.checked=false;
+      update();
+      textarea.focus();
+    });
+    all.addEventListener('change',()=>{for(const box of boxes)box.checked=all.checked;confirm.checked=false;update();});
+    confirm.addEventListener('change',update);
+    details.append(heading,pickAll,list,confirmLabel,add);
+    function refresh(open=false){
+      const key=row.department+'\n'+row.title;
+      if(key!==roleKey){
+        roleKey=key;
+        suggestions=responsibilitiesFor(row.department,row.title);
+        list.replaceChildren();
+        boxes=suggestions.map(([en,hi])=>{
+          const choice=node('label',{class:'resume-option'});
+          const box=node('input',{type:'checkbox'});
+          choice.append(box,copy(node('span'),en,hi));
+          list.append(choice);
+          box.addEventListener('change',()=>{confirm.checked=false;update();});
+          return box;
+        });
+        confirm.checked=false;
+        details.hidden=!suggestions.length;
+        update();
+      }
+      if(open&&!details.hidden)details.open=true;
+    }
+    refresh();
+    return {details,refresh};
+  }
+
   function experience(focus){
     const data=getDraft(),host=$('experienceList');
     host.replaceChildren();
@@ -191,15 +265,18 @@ export function createIndustryEditor({getDraft,edited,notify,stepChanged}){
         else copy(roleTitle,'Position','पद');
         position.append(roleTitle);
         const grid=node('div',{class:'resume-industry-grid'});
+        const actual=field('Actual responsibilities','वास्तविक ज़िम्मेदारियाँ',row.responsibilities,fieldSet(row,'responsibilities'),{rows:3,max:8000});
+        const suggested=responsibilitySuggestions(row,actual.input);
         const designation=searchField('Designation','पद',row.title,value=>{
           fieldSet(row,'title')(value);
           roleTitle.replaceChildren();
           if(value)roleTitle.textContent=value;
           else copy(roleTitle,'Position','पद');
-        },{options:q=>searchRoles(row.department,q)});
+          suggested.refresh();
+        },{options:q=>searchRoles(row.department,q),onPick:()=>suggested.refresh(true)});
         const department=searchField('Department for this position','इस पद का विभाग',row.department,value=>{
-          fieldSet(row,'department')(value);designation.refresh();
-        },{options:deptChoices(DEPARTMENTS)});
+          fieldSet(row,'department')(value);designation.refresh();suggested.refresh();
+        },{options:deptChoices(DEPARTMENTS),limit:23});
         grid.append(department.wrap,designation.wrap);
         const start=field('Start month and year','शुरुआत का महीना और वर्ष',row.startMonth,fieldSet(row,'startMonth'),{type:'month'});
         const end=field('End month and year','समाप्ति का महीना और वर्ष',row.endMonth,fieldSet(row,'endMonth'),{type:'month'});
@@ -227,7 +304,7 @@ export function createIndustryEditor({getDraft,edited,notify,stepChanged}){
           grid.append(earlier);
         }
         const help=node('details',{class:'resume-writing-tips'});
-        help.append(copy(node('summary'),'Get role-specific writing prompts','पद के अनुसार लिखने के सुझाव'),
+        help.append(copy(node('summary'),'Get achievement writing prompts','उपलब्धियाँ लिखने के सुझाव'),
           guidance(figurePrompt));
         help.addEventListener('toggle',()=>{
           if(!help.open)return;
@@ -240,8 +317,7 @@ export function createIndustryEditor({getDraft,edited,notify,stepChanged}){
           }
           help.append(prompts);
         });
-        position.append(grid,
-          field('Actual responsibilities','वास्तविक ज़िम्मेदारियाँ',row.responsibilities,fieldSet(row,'responsibilities'),{rows:3,max:8000}).wrap,
+        position.append(grid,suggested.details,actual.wrap,
           field('Achievements, one per line','उपलब्धियाँ, हर पंक्ति में एक',row.bullets,fieldSet(row,'bullets'),{rows:3,max:8000}).wrap,
           help,action('Remove position','पद हटाएँ',()=>remove(data.experiences,row,experience)));
       }
@@ -255,44 +331,7 @@ export function createIndustryEditor({getDraft,edited,notify,stepChanged}){
     for(const row of data.education){
       const card=visibleArticle(host,focus===row||data.education.length===1);
       const summary=node('summary');
-      if(row.degree)summary.textContent=row.degree;
-      else copy(summary,'Qualification','योग्यता');
-      const grid=node('div',{class:'resume-industry-grid'});
-      const choices=()=>rankedQualifications(data.department,data.targetTitle);
-      const branchType=()=>choices().find(item=>item[1]===row.degree)?.[2];
-      const specialty=searchField('Trade, branch or specialization','ट्रेड, शाखा या विशेषज्ञता',row.specialization,fieldSet(row,'specialization'),{
-        options:q=>optionsFor(SPECIALIZATIONS[branchType()]||[],q)
-      });
-      const showSpecialty=()=>{
-        const recognized=choices().some(item=>item[1]===row.degree);
-        specialty.wrap.hidden=!row.specialization&&recognized&&!branchType()&&row.degree!=='12th';
-      };
-      showSpecialty();
-      const degree=searchField('Qualification','योग्यता',row.degree,value=>{
-        if(value==='Other qualification')value='';
-        fieldSet(row,'degree')(value);specialty.refresh();showSpecialty();
-        summary.replaceChildren();
-        if(value)summary.textContent=value;
-        else copy(summary,'Qualification','योग्यता');
-      },{options:q=>optionsFor(choices().map(([,value])=>value==='Other qualification'?
-        {value:'',label:'Other qualification · type your own',hi:'अन्य योग्यता · अपना नाम लिखें'}:value),q)});
-      const year=searchField('Passing year','उत्तीर्ण वर्ष',row.year,fieldSet(row,'year'),
-        {options:Array.from({length:currentYear-1950+1},(_,index)=>String(currentYear-index)),max:4});
-      year.input.inputMode='numeric';
-      grid.append(degree.wrap,specialty.wrap,
-        searchField('Institute or school','संस्थान या स्कूल',row.school,fieldSet(row,'school'),{options:INSTITUTIONS}).wrap,
-        searchField('Board','बोर्ड',row.board,fieldSet(row,'board'),{options:BOARDS}).wrap,
-        searchField('University','विश्वविद्यालय',row.university,fieldSet(row,'university'),{options:UNIVERSITIES}).wrap,
-        searchField('City','शहर',row.location,fieldSet(row,'location'),{options:CITIES,max:120}).wrap,
-        searchField('State','राज्य',row.state,fieldSet(row,'state'),{options:STATES}).wrap,year.wrap);
-      if(row.start||row.end){
-        const old=node('details');old.append(copy(node('summary'),'Dates from the previous draft','पुराने ड्राफ़्ट की तारीखें'),
-          field('Previous start text','पहले की शुरुआत',row.start,fieldSet(row,'start'),{max:50}).wrap,
-          field('Previous end text','पहले की समाप्ति',row.end,fieldSet(row,'end'),{max:50}).wrap);
-        grid.append(old);
-      }
-      card.append(summary,grid,
-        field('Details such as honours or marks','सम्मान या प्राप्तांक जैसी जानकारी',row.details,fieldSet(row,'details'),{max:5000}).wrap,
+      card.append(summary,buildEducationFields(row,getDraft,edited,summary),
         action(...removeLabel,()=>remove(data.education,row,education)));
     }
     host.append(action('Add qualification','योग्यता जोड़ें',()=>add(data.education,emptyEducation(),education),{class:'resume-primary'}));
