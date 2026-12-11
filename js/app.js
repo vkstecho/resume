@@ -968,9 +968,9 @@ var RB_PRINT_EN = {
   // Wire export/import if toolbar buttons exist
   document.addEventListener('DOMContentLoaded', function () {
     const expBtn = document.getElementById('exportJsonBtn');
-    const pdfBtn = document.getElementById('downloadPdfBtn') || document.getElementById('exportJsonBtn');
+    const pdfBtn = document.getElementById('downloadPdfBtn');
     if (pdfBtn) pdfBtn.addEventListener('click', downloadResumePdf);
-    if (expBtn) expBtn.addEventListener('click', downloadResumePdf);
+    if (expBtn) expBtn.addEventListener('click', exportResumeJSON);
     const impInput = document.getElementById('importJsonInput');
     if (impInput) {
       impInput.addEventListener('change', function (e) {
