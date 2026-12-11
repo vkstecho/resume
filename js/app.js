@@ -92,10 +92,10 @@ var RB_PRINT_EN = {
     }
   }
 
-  function saveData() {
+  function saveData(syncCloud = true) {
     collectFormData();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    try { rbScheduleAutoSync(); } catch (e) {}
+    if(syncCloud)try { rbScheduleAutoSync(); } catch (e) {}
     showToast('Progress saved');
   }
 
@@ -1120,7 +1120,7 @@ var RB_PRINT_EN = {
             renderCertificationList();
             renderProjectList();
             renderResume();
-            saveData();
+            saveData(false);
             showToast('Loaded from cloud');
           }
         }
@@ -1156,7 +1156,7 @@ var RB_PRINT_EN = {
       renderCertificationList();
       renderProjectList();
       renderResume();
-      saveData();
+      saveData(false);
       showToast('Loaded from cloud');
     } catch (e) {
       showToast((e && e.message) || 'Load failed', true);

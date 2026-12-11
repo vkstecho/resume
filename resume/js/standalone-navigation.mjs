@@ -39,12 +39,13 @@ export function supportedOrigin(url){
 }
 
 export function webAuthConfig(raw){
-  const {projectId,appId,authDomain,apiKey}=raw||{};
+  const {projectId,appId,authDomain,apiKey,databaseURL,allowPhone=false}=raw||{};
   if(!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(projectId||'')||
     authDomain!==projectId+'.firebaseapp.com'||
     !/^1:\d+:web:[a-f0-9]+$/.test(appId||'')||
     !/^AIza[A-Za-z0-9_-]{35}$/.test(apiKey||''))return null;
-  return {projectId,appId,authDomain,apiKey};
+  if(databaseURL!==undefined&&databaseURL!==`https://${projectId}-default-rtdb.asia-southeast1.firebasedatabase.app`)return null;
+  return {projectId,appId,authDomain,apiKey,...(databaseURL?{databaseURL}:{}),...(allowPhone?{allowPhone:true}:{})};
 }
 
 export function verifiedDraftOwner(projectId,user,result){

@@ -55,12 +55,14 @@ if(supportedOrigin(new URL(location.href))&&'serviceWorker' in navigator){
 }
 
 async function setup(config){
-  const [application,identity,{openResume,clearResume}]=await Promise.all([
+  const [application,identity,{openResume,clearResume,snapshotResumeDraft,restoreResumeDraft}]=await Promise.all([
     import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
     import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js'),
     import('./app.js')
   ]);
-  const auth=identity.getAuth(application.initializeApp(config));
+  const {allowPhone=false,...sdkConfig}=config;
+  const app=application.initializeApp(sdkConfig);
+  const auth=identity.getAuth(app);
   await identity.setPersistence(auth,identity.browserLocalPersistence);
   let turn=0;
   let visibleOwner=null;
@@ -68,6 +70,7 @@ async function setup(config){
   let challenge=null;
   let verifier=null;
   let busy=false;
+  let cloud=null;
 
   function resetPhoneForm(){
     challenge=null;
@@ -84,8 +87,10 @@ async function setup(config){
   function lock(english,hindi,canSignIn){
     editor.hidden=actions.hidden=true;
     gate.hidden=false;
-    signIn.hidden=form.hidden=!canSignIn;
+    signIn.hidden=!canSignIn;
+    form.hidden=!canSignIn||!allowPhone;
     if(visibleOwner)clearResume();
+    cloud?.clear();
     visibleOwner=null;
     translated(status,english,hindi);
   }
@@ -113,6 +118,7 @@ async function setup(config){
         phone:result.signInProvider==='phone'?user.phoneNumber:''
       });
       visibleOwner=owner;
+      if(config.databaseURL&&!cloud)cloud=initCloud();
       gate.hidden=true;
       editor.hidden=actions.hidden=false;
     }catch{
@@ -133,16 +139,16 @@ async function setup(config){
     }catch(error){
       const unavailable=error?.code==='auth/operation-not-allowed';
       const blocked=error?.code==='auth/popup-blocked';
-      translated(status,unavailable?'Google sign-in is unavailable. Use your mobile number.':blocked?
-        'Allow the sign-in pop-up or use your mobile number.':'Sign-in did not finish. Try again.',
-        unavailable?'Google साइन इन उपलब्ध नहीं है। मोबाइल नंबर का उपयोग करें।':blocked?
-        'साइन इन पॉप-अप की अनुमति दें या मोबाइल नंबर का उपयोग करें।':'साइन इन पूरा नहीं हुआ। फिर कोशिश करें।');
+      translated(status,unavailable?'Google sign-in is temporarily unavailable.':blocked?
+        'Allow the sign-in pop-up in your browser.':'Sign-in did not finish. Try again.',
+        unavailable?'Google साइन इन अभी उपलब्ध नहीं है।':blocked?
+        'ब्राउज़र में साइन इन पॉप-अप की अनुमति दें।':'साइन इन पूरा नहीं हुआ। फिर कोशिश करें।');
     }finally{signIn.disabled=false;}
   };
   resetPhone.onclick=resetPhoneForm;
   form.onsubmit=async event=>{
     event.preventDefault();
-    if(busy||!form.reportValidity())return;
+    if(!allowPhone||busy||!form.reportValidity())return;
     busy=phoneSubmit.disabled=resetPhone.disabled=signIn.disabled=true;
     try{
       if(challenge){
@@ -187,4 +193,76 @@ async function setup(config){
     suspended=false;
     void restore(auth.currentUser);
   });
+
+  function initCloud(){
+    const buttons=['Save','Load','Delete'].map(action=>document.querySelector('#resumeCloud'+action));
+    const result=document.querySelector('#resumeCloudStatus');
+    let revision=null;
+    let generation=0;
+    let sdk;
+    const loadSdk=()=>sdk??=import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js').catch(error=>{
+      sdk=null;
+      throw error;
+    });
+    const text=(en,hi)=>translated(result,en,hi);
+    async function act(action){
+      if(!visibleOwner||buttons.some(button=>button.disabled))return;
+      const uid=auth.currentUser?.uid;
+      const owner=visibleOwner;
+      const started=generation;
+      if(!uid||owner!==config.projectId+':'+uid)return;
+      const current=()=>generation===started&&visibleOwner===owner&&auth.currentUser?.uid===uid;
+      if(action==='delete'&&!confirm(document.documentElement.lang==='hi'?
+        'क्या क्लाउड कॉपी मिटाएँ? ब्राउज़र का ड्राफ़्ट यहाँ रहेगा।':'Delete the cloud copy? The draft in this browser will remain.'))return;
+      buttons.forEach(button=>button.disabled=true);
+      try{
+        const db=await loadSdk();
+        if(!current())return;
+        const ref=db.ref(db.getDatabase(app),'drafts/'+uid);
+        if(action==='delete'){
+          await db.remove(ref);
+          if(current()){revision=null;text('Cloud copy deleted.','क्लाउड कॉपी मिटा दी गई।');}
+        }else if(action==='load'){
+          const copy=(await db.get(ref)).val();
+          if(!current())return;
+          if(!copy){revision=null;text('No cloud copy saved yet.','अभी कोई क्लाउड कॉपी सहेजी नहीं गई है।');return;}
+          if(restoreResumeDraft(owner,copy.payload)){
+            revision=copy.revision;
+            text('Cloud copy opened.','क्लाउड कॉपी खुल गई।');
+          }
+        }else{
+          const payload=snapshotResumeDraft(owner);
+          if(payload.length>3500000){
+            text('This draft is too large for cloud storage. Download a JSON backup.','यह ड्राफ़्ट क्लाउड के लिए बहुत बड़ा है। JSON बैकअप डाउनलोड करें।');
+            return;
+          }
+          const next=crypto.randomUUID();
+          const existing=(await db.get(ref)).val();
+          if(!current())return;
+          if((existing?.revision??null)!==revision){
+            text('A cloud copy already exists or changed. Open it before replacing it.','क्लाउड कॉपी मौजूद है या बदली है। उसे पहले खोलें।');
+            return;
+          }
+          const saved=await db.runTransaction(ref,copy=>current()&&(copy?.revision??null)===revision?
+            {payload,revision:next,updatedAt:db.serverTimestamp()}:undefined,{applyLocally:false});
+          if(!current())return;
+          if(saved.committed){revision=next;text('Cloud copy saved.','क्लाउड कॉपी सहेजी गई।');}
+          else text('The cloud copy changed. Open it before replacing it.','क्लाउड कॉपी बदल गई है। उसे पहले खोलें।');
+        }
+      }catch{
+        if(current())text('Cloud operation failed. Your browser draft is still here.','क्लाउड कार्रवाई पूरी नहीं हुई। आपका ड्राफ़्ट इसी ब्राउज़र में है।');
+      }finally{
+        if(current())buttons.forEach(button=>button.disabled=false);
+      }
+    }
+    buttons[0].onclick=()=>void act('save');
+    buttons[1].onclick=()=>void act('load');
+    buttons[2].onclick=()=>void act('delete');
+    return {clear(){
+      revision=null;
+      generation++;
+      result.replaceChildren();
+      buttons.forEach(button=>button.disabled=false);
+    }};
+  }
 }

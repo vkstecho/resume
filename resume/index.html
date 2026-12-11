@@ -43,7 +43,12 @@
   <main id="resumeEditor" class="resume-editor" hidden>
     <section id="resumeForm" class="resume-form" aria-labelledby="stepTitle">
       <details class="resume-privacy-note">
-        <summary data-hi="आपका ड्राफ़्ट इसी ब्राउज़र में रहता है।">Your draft stays in this browser.</summary>
+        <summary data-hi="ड्राफ़्ट और बैकअप">Drafts and backups</summary>
+        <p data-hi="ड्राफ़्ट इसी ब्राउज़र में सहेजा जाता है। दूसरे डिवाइस पर खोलने के लिए अपनी क्लाउड कॉपी सहेजें।">Your draft saves in this browser. Save a cloud copy to open it on another device.</p>
+        <p id="resumeCloudStatus" aria-live="polite"></p>
+        <button id="resumeCloudSave" type="button" data-hi="क्लाउड कॉपी सहेजें">Save cloud copy</button>
+        <button id="resumeCloudLoad" type="button" data-hi="क्लाउड कॉपी खोलें">Open cloud copy</button>
+        <button id="resumeCloudDelete" type="button" data-hi="क्लाउड कॉपी मिटाएँ">Delete cloud copy</button>
         <p data-hi="दूसरे डिवाइस के लिए JSON बैकअप डाउनलोड करें। साझा डिवाइस पर ड्राफ़्ट मिटा सकते हैं।">Download a JSON backup to move it to another device. On a shared device, use Clear draft to remove it.</p>
         <p data-hi="पुराने ऐप से JSON बैकअप डाउनलोड करके यहाँ इम्पोर्ट करें।">For an earlier draft, export a JSON backup from the previous editor and import it here.</p>
         <a href="../legacy.html" data-hi="पुराना ऐप और क्लाउड ड्राफ़्ट खोलें">Open the previous editor and cloud drafts</a>

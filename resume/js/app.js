@@ -87,6 +87,23 @@ export function clearResume() {
   $('#resumePaper').replaceChildren();
 }
 
+export function snapshotResumeDraft(uid) {
+  if (owner !== uid) throw new Error('Account changed');
+  collectFormData();
+  return JSON.stringify(validateDraft(data));
+}
+
+export function restoreResumeDraft(uid, serialized) {
+  if (owner !== uid) return false;
+  const next=validateDraft(JSON.parse(serialized));
+  if (!confirm(language('Replace the draft in this browser with your cloud copy?',
+    'क्या इस ब्राउज़र के ड्राफ़्ट को आपकी क्लाउड कॉपी से बदलें?'))) return false;
+  data=next;
+  refreshForm();
+  saveData();
+  return true;
+}
+
 // ========== Theme ==========
 function applyTheme(theme) {
   const html = document.documentElement;
