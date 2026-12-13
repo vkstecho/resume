@@ -1,0 +1,2784 @@
+{
+  "version": 1,
+  "companies": [
+    {
+      "id": "agi-greenpac",
+      "name": "AGI Greenpac Limited",
+      "aliases": [
+        "AGI Greenpac",
+        "AGI Glaspac",
+        "AGI Glass Packaging"
+      ],
+      "category": "other",
+      "products": [
+        "Glass bottles",
+        "Glass containers",
+        "Specialty glass packaging"
+      ],
+      "source": "https://agigreenpac.com/Investors_PDFs/FY2026/Corporate%20Announcement/Intimation%20reg%20FY2025%20Annual%20Report%20%28Aug%202025%29.pdf#page=25",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Sanathnagar (Hyderabad)",
+          "district": "Hyderabad",
+          "state": "Telangana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://agigreenpac.com/Investors_PDFs/FY2026/Corporate%20Announcement/Intimation%20reg%20FY2025%20Annual%20Report%20%28Aug%202025%29.pdf#page=25",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report lists the Sanathnagar manufacturing site separately from the Bhongir site."
+          },
+          "address": "Glass Factory Road, off Motinagar, Sanathnagar"
+        },
+        {
+          "city": "Bhongir",
+          "district": "Yadadri Bhuvanagiri",
+          "state": "Telangana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://agigreenpac.com/Investors_PDFs/FY2026/Corporate%20Announcement/Intimation%20reg%20FY2025%20Annual%20Report%20%28Aug%202025%29.pdf#page=25",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report confirms glass and specialty glass manufacturing in Bhongir. One location entry covers the shared city/address; no second street address was verified."
+          },
+          "address": "Glass Factory Road, Thukkapur Road, Bhongir"
+        }
+      ],
+      "website": "https://agigreenpac.com/"
+    },
+    {
+      "id": "alternicq",
+      "name": "Alternicq Limited",
+      "aliases": [
+        "Manjushree Technopack Limited",
+        "Manjushree Technopack Ltd.",
+        "Manjushree Technopack",
+        "Manjushree",
+        "Alternicq",
+        "MTL"
+      ],
+      "category": "rigid",
+      "products": [
+        "PET preforms",
+        "Rigid plastic bottles",
+        "Plastic containers",
+        "Caps and closures"
+      ],
+      "website": "https://www.alternicq.com/",
+      "source": "https://www.manjushreeindia.com/",
+      "verifiedOn": "2026-12-11",
+      "identityEvidence": {
+        "url": "https://admin.alternicq.com/wp-content/uploads/2026/09/Annual-Report-2025-26-1.pdf#page=14",
+        "fact": "The annual report documents the legal rename from Manjushree Technopack Limited to Alternicq Limited and continuity of the same operations. The former company's site lists the manufacturing addresses."
+      },
+      "locations": [
+        {
+          "city": "Amritsar (Bal Kalan)",
+          "district": "Amritsar",
+          "state": "Punjab",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists the Bal Kalan site as Amritsar Unit I."
+          }
+        },
+        {
+          "city": "Goindwal Sahib",
+          "district": "Tarn Taran",
+          "state": "Punjab",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists Amritsar Unit II at a separate Goindwal Sahib industrial site."
+          }
+        },
+        {
+          "city": "Bidadi (Preforms)",
+          "district": "Ramanagara",
+          "state": "Karnataka",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network provides a separate Bidadi preform plant address."
+          }
+        },
+        {
+          "city": "Bommasandra",
+          "district": "Bengaluru Urban",
+          "state": "Karnataka",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network identifies the Bommasandra industrial-area manufacturing address."
+          }
+        },
+        {
+          "city": "Baddi (Unit I)",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists Unit I at a distinct HPSIDC plot."
+          }
+        },
+        {
+          "city": "Baddi (Unit II)",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists Unit II separately in the Jharmajri industrial area."
+          }
+        },
+        {
+          "city": "Baddi (Unit III)",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists Unit III at a separate Sandoli address."
+          }
+        },
+        {
+          "city": "Changsari (Guwahati)",
+          "district": "Kamrup",
+          "state": "Assam",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network identifies the factory in the Changsari area of Kamrup."
+          }
+        },
+        {
+          "city": "Jalgaon (Unit I)",
+          "district": "Jalgaon",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists Unit I on a distinct Jalgaon MIDC plot."
+          }
+        },
+        {
+          "city": "Jalgaon (Unit II)",
+          "district": "Jalgaon",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists Unit II on a different Jalgaon MIDC plot."
+          }
+        },
+        {
+          "city": "Jainpur",
+          "district": "Kanpur Dehat",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network places the Kanpur-area factory in Jainpur industrial area."
+          }
+        },
+        {
+          "city": "Manesar",
+          "district": "Gurugram",
+          "state": "Haryana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists the factory in IMT Manesar sector 8."
+          }
+        },
+        {
+          "city": "Visakhapatnam (Unit I, Pudi)",
+          "district": "",
+          "state": "Andhra Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network gives Pudi as the separate Unit I industrial location. The source uses a regional district label that needs independent review."
+          }
+        },
+        {
+          "city": "Visakhapatnam (Unit II, Gajuwaka)",
+          "district": "",
+          "state": "Andhra Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network gives the Gajuwaka industrial address for Unit II. The source combines locality names, so the current district is left unassigned."
+          }
+        },
+        {
+          "city": "Pantnagar (Unit I)",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists Unit I in sector 2 at Pantnagar."
+          }
+        },
+        {
+          "city": "Pantnagar (Unit II)",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists Unit II separately in sector 3."
+          }
+        },
+        {
+          "city": "Silvassa",
+          "district": "Dadra and Nagar Haveli",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network identifies the Silvassa plant in the Amli area."
+          }
+        },
+        {
+          "city": "Chamarajanagar",
+          "district": "Chamarajanagar",
+          "state": "Karnataka",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists a Badaguppe–Kellamballi industrial premises."
+          }
+        },
+        {
+          "city": "Nandyala",
+          "district": "Nandyal",
+          "state": "Andhra Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists the Nandyala manufacturing site at the SPY industrial complex."
+          }
+        },
+        {
+          "city": "Durg (Borai)",
+          "district": "Durg",
+          "state": "Chhattisgarh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists the Durg-area plant at the Borai industrial growth centre."
+          }
+        },
+        {
+          "city": "Khordha",
+          "district": "Khordha",
+          "state": "Odisha",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company lists a plant in the IDCO industrial estate at Mukundaprasad."
+          }
+        },
+        {
+          "city": "Kundaim",
+          "district": "",
+          "state": "Goa",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.manjushreeindia.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official network lists a plant within the Kundaim industrial estate. The primary source does not identify its district."
+          }
+        },
+        {
+          "city": "Bengaluru",
+          "district": "Bengaluru Urban",
+          "state": "Karnataka",
+          "country": "India",
+          "kind": "office",
+          "source": "https://www.alternicq.com/contact"
+        }
+      ]
+    },
+    {
+      "id": "amcor",
+      "name": "Amcor",
+      "aliases": [
+        "Amcor India",
+        "Amcor Flexibles",
+        "Amcor Flexible Packaging",
+        "Phoenix Flexibles"
+      ],
+      "category": "flexible",
+      "products": [
+        "Flexible packaging",
+        "Healthcare packaging"
+      ],
+      "website": "https://www.amcor.com/",
+      "source": "https://www.amcor.com/news/amcor-expands-healthcare-packaging-production-india",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Sira",
+          "district": "Tumakuru",
+          "state": "Karnataka",
+          "country": "India",
+          "division": "Healthcare packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Bharuch",
+          "district": "Bharuch",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Home-care packaging",
+          "source": "https://www.amcor.com/media/news/amcor-new-site-india",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "balmer-lawrie",
+      "name": "Balmer Lawrie & Co. Limited",
+      "aliases": [
+        "Balmer Lawrie",
+        "Balmer Lawrie and Co",
+        "Balmer Lawrie Industrial Packaging"
+      ],
+      "category": "other",
+      "products": [
+        "Industrial steel drums",
+        "Barrels",
+        "Composite drums"
+      ],
+      "source": "https://www.balmerlawrie.com/packaging-reach-us",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Taloja (Padge, Panvel)",
+          "district": "Raigad",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.balmerlawrie.com/packaging-reach-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The Industrial Packaging division lists its Navi Mumbai plant separately from sales and stock points."
+          },
+          "address": "Plots G-15 to G-17, MIDC Industrial Area, Padge, Panvel"
+        },
+        {
+          "city": "Silvassa (Khadoli)",
+          "district": "Dadra and Nagar Haveli",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.balmerlawrie.com/packaging-reach-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The division lists its drum manufacturing plant in Khadoli."
+          },
+          "address": "Survey 23/1/1, Khadoli, Surangi Road"
+        },
+        {
+          "city": "Manjusar (Savli)",
+          "district": "Vadodara",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.balmerlawrie.com/packaging-reach-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The Savali industrial estate plant is distinct from the Vadodara sales office."
+          },
+          "address": "Plot 727, GIDC Savali Industrial Estate, Manjusar"
+        },
+        {
+          "city": "Chennai (Sattangadu)",
+          "district": "Chennai",
+          "state": "Tamil Nadu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.balmerlawrie.com/packaging-reach-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The company lists the Sattangadu site as an Industrial Packaging plant."
+          },
+          "address": "32 Sattangadu Village, Thiruvottiyur, Manali Road"
+        },
+        {
+          "city": "Asaoti (Piyala)",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.balmerlawrie.com/packaging-reach-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The company lists its Asaoti Industrial Packaging plant in Village Piyala."
+          },
+          "address": "Village Piyala, Post Asaoti"
+        },
+        {
+          "city": "Patnam (Thavanampalle)",
+          "district": "Chittoor",
+          "state": "Andhra Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.balmerlawrie.com/packaging-reach-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The division lists its Chittoor drum plant at Patnam, not a sales office."
+          },
+          "address": "62 Patnam, Thavanampalle mandal"
+        }
+      ],
+      "website": "https://www.balmerlawrie.com/"
+    },
+    {
+      "id": "barflex-polyfilms",
+      "name": "Barflex Polyfilms Limited",
+      "aliases": [
+        "Barflex",
+        "Barflex Polyfilms",
+        "Barflex Polyfilms Pvt Ltd"
+      ],
+      "category": "film",
+      "products": [
+        "Multilayer film",
+        "Flexible packaging laminates",
+        "Pouches"
+      ],
+      "source": "https://nsearchives.nseindia.com/corporate/BARFLEX_03082026184112_BARFLEX_ANNUAL_REPORT_2026.pdf#page=35",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Barotiwala (Plot 17, Units I–II)",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://barflex.co.in/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official directory lists Units I and II at the same Barotiwala plot. Prospectus identifies both as manufacturing units."
+          },
+          "address": "Plot 17, Industrial Area, Barotiwala, Baddi"
+        },
+        {
+          "city": "Barotiwala (Plot 15, Unit III)",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://barflex.co.in/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "Official directory lists Unit III separately; prospectus identifies the Plot 15 factory."
+          },
+          "address": "Plot 15, Industrial Area, Barotiwala, Baddi"
+        },
+        {
+          "city": "Kotla (Baddi)",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/corporate/BARFLEX_03082026184112_BARFLEX_ANNUAL_REPORT_2026.pdf#page=35",
+            "kind": "explicit-manufacturing",
+            "fact": "The FY2025–26 report confirms operations commenced at the Kotla factory."
+          },
+          "address": "Village Kotla, Tehsil Baddi"
+        }
+      ],
+      "website": "https://barflex.co.in/"
+    },
+    {
+      "id": "borkar-packaging",
+      "name": "Borkar Packaging Private Limited",
+      "aliases": [
+        "Borkar Packaging",
+        "Borkar Packaging Pvt Ltd"
+      ],
+      "category": "paper",
+      "products": [
+        "Paperboard cartons",
+        "Fluted cartons",
+        "Corrugated packaging"
+      ],
+      "source": "https://www.borkarpackaging.com/about.html",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "St. Jose de Areal (Salcete)",
+          "district": "South Goa",
+          "state": "Goa",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://goaspcb.gov.in/wp-content/uploads/2024/10/nh_merged.pdf#page=185",
+            "kind": "explicit-manufacturing",
+            "fact": "Goa Pollution Control Board identifies the printed carton plant; the Fatorda contact address is not the plant."
+          },
+          "address": "Plot P-1B, Margao Industrial Estate, St. Jose de Areal"
+        },
+        {
+          "city": "Bhimpore (Daman)",
+          "district": "Daman",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://diadaman.org/packaging-paper-mill-industries.html",
+            "kind": "explicit-manufacturing",
+            "fact": "The local industry association lists the Borkar packaging unit at Bharat Industrial Estate; the company reports manufacturing in Daman."
+          },
+          "address": "Bharat Industrial Estate, Bhimpore"
+        },
+        {
+          "city": "Uluberia (Amraberia)",
+          "district": "Howrah",
+          "state": "West Bengal",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://master-dpiit.digifootprint.gov.in/static/uploads/2025/07/089bd7459e1f075f2f5d437df9cfcc52.pdf#page=369",
+            "kind": "explicit-manufacturing",
+            "fact": "DPIIT identifies Amraberia, Uluberia as the carton manufacturing locality; do not add Kolkata city as a separate site."
+          },
+          "address": "Amraberia, Uluberia"
+        },
+        {
+          "city": "Khamgaon",
+          "district": "Buldhana",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BorkarPackagingPrivateLimited_September%2016_%202026_RR_401011.html",
+            "kind": "explicit-manufacturing",
+            "fact": "September 2026 rating rationale identifies Khamgaon as a manufacturing location; no exact street address asserted."
+          }
+        }
+      ],
+      "website": "https://www.borkarpackaging.com/about.html",
+      "identityEvidence": {
+        "url": "https://nsearchives.nseindia.com/corporate/JKPAPER_11062026211101_Acquisition_update_BPPL.pdf#page=1",
+        "fact": "JK Paper reported Borkar as a separate company in its stake-acquisition disclosure."
+      }
+    },
+    {
+      "id": "canpac-trends",
+      "name": "Canpac Trends Private Limited",
+      "aliases": [
+        "Canpac",
+        "Canpac Trends",
+        "Canpac Trends Pvt Ltd"
+      ],
+      "category": "paper",
+      "products": [
+        "Folding cartons",
+        "Corrugated packaging",
+        "Rigid boxes"
+      ],
+      "source": "https://www.canpac.in/contact/",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Chiyada (Bavla)",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.canpac.in/contact/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company explicitly lists the Chiyada address as a production unit as well as its registered office."
+          },
+          "address": "Chiyada Village, behind Kerala GIDC, Bavla"
+        },
+        {
+          "city": "Dadri (Noida area)",
+          "district": "Gautam Buddha Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.canpac.in/news-and-media/canpac-expands-northward-new-manufacturing-facility-in-dadri-noida-now-operational/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company announced its Dadri manufacturing facility is operational."
+          }
+        }
+      ],
+      "website": "https://www.canpac.in/"
+    },
+    {
+      "id": "chiripal",
+      "name": "Chiripal Poly Films Limited",
+      "aliases": [
+        "Chiripal Poly Films",
+        "Chiripal",
+        "CPFL"
+      ],
+      "category": "film",
+      "products": [
+        "BOPP",
+        "BOPET",
+        "PET resin"
+      ],
+      "website": "https://www.chiripalpolyfilms.in/",
+      "source": "https://www.chiripalpolyfilms.in/about/production-facility/",
+      "verifiedOn": "2026-12-11",
+      "locations": []
+    },
+    {
+      "id": "constantia",
+      "name": "Constantia Flexibles",
+      "aliases": [
+        "Constantia",
+        "Creative Polypack",
+        "Parikh Packaging",
+        "Constantia India"
+      ],
+      "category": "flexible",
+      "products": [
+        "Flexible packaging",
+        "Printed laminates"
+      ],
+      "website": "https://www.cflex.com/",
+      "source": "https://www.cflex.com/newsroom/constantia-flexibles-completes-acquisition-of-indias-creative-polypack/",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Ahmedabad",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Parikh Packaging",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "cosmo",
+      "name": "Cosmo First Limited",
+      "aliases": [
+        "Cosmo Films",
+        "Cosmo Films Limited",
+        "Cosmo First"
+      ],
+      "category": "film",
+      "products": [
+        "BOPP",
+        "CPP",
+        "BOPET",
+        "Specialty films"
+      ],
+      "website": "https://www.cosmofirst.com/",
+      "source": "https://www.cosmofilms.com/production-facilities",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Shendra (Aurangabad)",
+          "district": "",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Films and coatings",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Waluj (Aurangabad)",
+          "district": "",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Films and metallizing",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Karjan",
+          "district": "Vadodara",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Films and metallizing",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "dic",
+      "name": "DIC India Limited",
+      "aliases": [
+        "DIC India",
+        "DIC",
+        "Coates of India"
+      ],
+      "category": "materials",
+      "products": [
+        "Printing inks",
+        "Packaging inks"
+      ],
+      "website": "https://dic.co.in/",
+      "source": "https://dic.co.in/manufacturing",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Noida",
+          "district": "Gautam Buddha Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "division": "Printing inks",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Saykha",
+          "district": "Bharuch",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Printing inks",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Ahmedabad",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Printing inks",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Bengaluru",
+          "district": "Bengaluru Urban",
+          "state": "Karnataka",
+          "country": "India",
+          "division": "Printing inks",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Kolkata",
+          "district": "Kolkata",
+          "state": "West Bengal",
+          "country": "India",
+          "division": "Registered office",
+          "kind": "office",
+          "source": "https://dic.co.in/contact-us"
+        }
+      ]
+    },
+    {
+      "id": "epl",
+      "name": "EPL Limited",
+      "aliases": [
+        "Essel Propack Limited",
+        "Essel Propack",
+        "Essel Packagings",
+        "EPL"
+      ],
+      "category": "rigid",
+      "products": [
+        "Laminated tubes",
+        "Plastic tubes"
+      ],
+      "website": "https://www.eplglobal.com/",
+      "source": "https://www.eplglobal.com/who-are-we/",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Vasind",
+          "district": "Thane",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/annual_reports/AR_27489_EPL_2024_2025_A_18082025232825.pdf#page=54",
+            "kind": "explicit-manufacturing",
+            "fact": "EPL’s annual report lists Vasind among its manufacturing locations."
+          }
+        },
+        {
+          "city": "Wada",
+          "district": "Palghar",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/annual_reports/AR_27489_EPL_2024_2025_A_18082025232825.pdf#page=54",
+            "kind": "explicit-manufacturing",
+            "fact": "EPL’s annual report lists Wada among its manufacturing locations."
+          }
+        },
+        {
+          "city": "Bhilad (Vapi area)",
+          "district": "Valsad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.eplglobal.com/wp-content/uploads/2024/08/EPL-Annual-Report-2023-24.pdf#page=100",
+            "kind": "explicit-manufacturing",
+            "fact": "EPL’s older annual report gives the Bhilad-area address for its Vapi location, which the more recent FY2024–25 report lists as manufacturing."
+          }
+        },
+        {
+          "city": "Kundaim (Goa)",
+          "district": "North Goa",
+          "state": "Goa",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.eplglobal.com/wp-content/uploads/2024/08/EPL-Annual-Report-2023-24.pdf#page=100",
+            "kind": "explicit-manufacturing",
+            "fact": "EPL’s annual report gives the Goa manufacturing address at Kundiam Industrial Estate."
+          }
+        },
+        {
+          "city": "Nalagarh",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/annual_reports/AR_27489_EPL_2024_2025_A_18082025232825.pdf#page=54",
+            "kind": "explicit-manufacturing",
+            "fact": "EPL’s manufacturing footprint shows both Nalagarh and Manpura. Nalagarh is listed here; Manpura is omitted until address separation is resolved."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ester",
+      "name": "Ester Industries Limited",
+      "aliases": [
+        "Ester Industries",
+        "Ester",
+        "Ester Filmtech"
+      ],
+      "category": "film",
+      "products": [
+        "Polyester film",
+        "Specialty polymers"
+      ],
+      "website": "https://www.esterindustries.com/",
+      "source": "https://www.esterindustries.com/about-us/overview/",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Khatima",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "Polyester films",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Hyderabad",
+          "district": "",
+          "state": "Telangana",
+          "country": "India",
+          "division": "Ester Filmtech",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "garware-hi-tech-films",
+      "name": "Garware Hi-Tech Films Limited",
+      "aliases": [
+        "Garware Hi Tech Films",
+        "GHFL"
+      ],
+      "category": "film",
+      "products": [
+        "Polyester films",
+        "Specialty films",
+        "Solar control films"
+      ],
+      "source": "https://nsearchives.nseindia.com/annual_reports/AR_30922_GRWRHITECH_2025_2026_A_13935251_31082026185037.pdf#page=19",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Waluj (Naigaon)",
+          "district": "Chhatrapati Sambhajinagar",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/annual_reports/AR_30922_GRWRHITECH_2025_2026_A_13935251_31082026185037.pdf#page=19",
+            "kind": "explicit-manufacturing",
+            "fact": "FY26 annual report lists works at Naigaon, Post Waluj, separately from Chikalthana and Nashik."
+          },
+          "address": "Naigaon, Post Waluj"
+        },
+        {
+          "city": "Chikalthana",
+          "district": "Chhatrapati Sambhajinagar",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/annual_reports/AR_30922_GRWRHITECH_2025_2026_A_13935251_31082026185037.pdf#page=19",
+            "kind": "explicit-manufacturing",
+            "fact": "FY26 annual report lists these two adjoining plots as a works address."
+          },
+          "address": "L-5 and L-6, Chikalthana Industrial Area, Dr. Abasaheb Garware Marg"
+        },
+        {
+          "city": "Nashik (Ambad)",
+          "district": "Nashik",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/annual_reports/AR_30922_GRWRHITECH_2025_2026_A_13935251_31082026185037.pdf#page=19",
+            "kind": "explicit-manufacturing",
+            "fact": "FY26 annual report explicitly lists the Ambad address under works, not offices."
+          },
+          "address": "A-1 and A-2, MIDC Ambad"
+        }
+      ],
+      "website": "https://www.garwarehitechfilms.com/"
+    },
+    {
+      "id": "glsfilms",
+      "name": "GLS Films Industries Private Limited",
+      "aliases": [
+        "GLS Films",
+        "GLS Films Industries Pvt Ltd",
+        "GLS Group"
+      ],
+      "category": "flexible",
+      "products": [
+        "Flexible packaging",
+        "Pouches"
+      ],
+      "website": "https://www.glsfilms.com/",
+      "source": "https://www.glsind.com/public/solutions/packaging/gls-films",
+      "verifiedOn": "2026-12-11",
+      "locations": []
+    },
+    {
+      "id": "hindalco",
+      "name": "Hindalco Industries Limited",
+      "aliases": [
+        "Hindalco",
+        "Hindalco Industries",
+        "Freshwrapp"
+      ],
+      "category": "foil",
+      "products": [
+        "Aluminium foil",
+        "Foil packaging"
+      ],
+      "website": "https://www.hindalco.com/",
+      "source": "https://www.hindalco.com/businesses/aluminium/foil-and-packaging",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Mouda",
+          "district": "Nagpur",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Aluminium foil",
+          "source": "https://www.hindalco.com/about-us/manufacturing/mouda",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "hitech-corporation",
+      "name": "Hitech Corporation Limited",
+      "aliases": [
+        "Hitech Corporation Ltd.",
+        "Hitech Plast Limited"
+      ],
+      "category": "rigid",
+      "products": [
+        "Moulded rigid plastic packaging",
+        "Plastic pails",
+        "Plastic containers"
+      ],
+      "website": "https://hitechgroup.com/",
+      "source": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+      "verifiedOn": "2026-12-11",
+      "identityEvidence": {
+        "url": "https://hitechgroup.com/",
+        "fact": "Primary company material identifies Hitech Corporation Limited and describes its rigid packaging operations."
+      },
+      "locations": [
+        {
+          "city": "Sanaswadi",
+          "district": "Pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report lists the Sanaswadi production site separately from the technology centre."
+          }
+        },
+        {
+          "city": "Sriperumbudur",
+          "district": "Kancheepuram",
+          "state": "Tamil Nadu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report identifies a manufacturing site in the local SIPCOT industrial park."
+          }
+        },
+        {
+          "city": "Rohtak",
+          "district": "Rohtak",
+          "state": "Haryana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report lists a plant in the Rohtak industrial township."
+          }
+        },
+        {
+          "city": "Khandala (Dhawadwadi)",
+          "district": "Satara",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report identifies the plant at Dhawadwadi in Khandala taluka."
+          }
+        },
+        {
+          "city": "Naroli",
+          "district": "Dadra and Nagar Haveli",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The report gives one address for two Naroli units, counted as one location."
+          }
+        },
+        {
+          "city": "Sarigam",
+          "district": "Valsad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The site appears in the annual report under manufacturing plants, with an address in the Sarigam industrial estate."
+          }
+        },
+        {
+          "city": "Baddi (Dhana)",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report lists two units at one Dhana address in the Baddi industrial region."
+          }
+        },
+        {
+          "city": "Umbergaon",
+          "district": "Valsad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report identifies a separate Umbergaon industrial estate plant."
+          }
+        },
+        {
+          "city": "Mysuru (Immavu)",
+          "district": "Mysuru",
+          "state": "Karnataka",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The address list confirms the production site at Immavu in Nanjangud taluk."
+          }
+        },
+        {
+          "city": "Visakhapatnam (Pudi)",
+          "district": "",
+          "state": "Andhra Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The company reports a plant in the Pudi industrial park. The source uses a postal city and the district is left unassigned."
+          }
+        },
+        {
+          "city": "Dahej",
+          "district": "Bharuch",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://hitechgroup.com/investor/uploads/FinancialResults/2293eaa28aa4d88660ccbbc29640d3a8.pdf#page=107",
+            "kind": "explicit-manufacturing",
+            "fact": "The annual report records the Dahej plant and identifies its GIDC address."
+          }
+        },
+        {
+          "city": "Mumbai",
+          "district": "Mumbai City",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "office",
+          "source": "https://hitechgroup.com/terms-of-use.html"
+        }
+      ]
+    },
+    {
+      "id": "hubergroup-india",
+      "name": "Hubergroup India Private Limited",
+      "aliases": [
+        "hubergroup India",
+        "Huber Group India",
+        "Hubergroup India Pvt Ltd"
+      ],
+      "category": "printing",
+      "products": [
+        "Printing inks",
+        "Specialty pigments",
+        "Resins and adhesives"
+      ],
+      "source": "https://www.hubergroup.com/fileadmin/in/14001.pdf#page=3",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Vapi (100% EOU, Chhiri)",
+          "district": "Valsad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.hubergroup.com/fileadmin/in/14001.pdf#page=3",
+            "kind": "explicit-manufacturing",
+            "fact": "The facility appendix specifies production in the EOU compound. Plot 808/E also hosts headquarters and is not counted again."
+          },
+          "address": "Chhiri, Phase II GIDC, including plots 808/E and 305/6–7"
+        },
+        {
+          "city": "Vapi (GIDC pigments unit)",
+          "district": "Valsad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.hubergroup.com/fileadmin/in/14001.pdf#page=3",
+            "kind": "explicit-manufacturing",
+            "fact": "The appendix identifies a separate Vapi plot group for pigment, resin and adhesive manufacture."
+          },
+          "address": "Plots 2801/3A–B, 2802/B, 2803/2, 2804 and 2805, GIDC Vapi"
+        },
+        {
+          "city": "Morkhal (Survey 8–10)",
+          "district": "Dadra and Nagar Haveli",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.hubergroup.com/fileadmin/in/14001.pdf#page=3",
+            "kind": "explicit-manufacturing",
+            "fact": "The appendix identifies manufacturing at these Morkhal parcels separately from the Survey 11–13 unit."
+          },
+          "address": "Survey 8/1/2/P, 9P, 10/3 and 10/4, Village Morkhal"
+        },
+        {
+          "city": "Morkhal (Survey 11–13)",
+          "district": "Dadra and Nagar Haveli",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.hubergroup.com/fileadmin/in/14001.pdf#page=3",
+            "kind": "explicit-manufacturing",
+            "fact": "The appendix lists a second Morkhal ink manufacturing facility at Survey 11–13."
+          },
+          "address": "Survey 11–13, Village Morkhal, Silvassa"
+        },
+        {
+          "city": "Nani Daman (Janivankand)",
+          "district": "Daman",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.hubergroup.com/fileadmin/in/14001.pdf#page=3",
+            "kind": "explicit-manufacturing",
+            "fact": "The appendix identifies ink and coatings manufacturing at this site."
+          },
+          "address": "Survey 137/1, 144/7 and 141/1–3, Janivankand"
+        }
+      ],
+      "website": "https://www.hubergroup.com/in/en/"
+    },
+    {
+      "id": "huhtamaki",
+      "name": "Huhtamaki India Limited",
+      "aliases": [
+        "Huhtamaki",
+        "Huhtamaki PPL Limited",
+        "The Paper Products Limited",
+        "HPPL",
+        "Huhtamaki India"
+      ],
+      "category": "flexible",
+      "products": [
+        "Flexible laminates",
+        "Labels",
+        "Pouches"
+      ],
+      "website": "https://www.huhtamaki.com/en-in/",
+      "source": "https://www.huhtamaki.com/globalassets/flexible-packaging/india/investors-india/annual-reports/2025/hil-ar-2025-spread.pdf#page=16",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Ambernath",
+          "district": "Thane",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Baddi",
+          "district": "Solan",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Bengaluru (Unit I)",
+          "district": "Bengaluru Urban",
+          "state": "Karnataka",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Bengaluru (Unit II)",
+          "district": "Bengaluru Urban",
+          "state": "Karnataka",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Guwahati",
+          "district": "",
+          "state": "Assam",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Khopoli",
+          "district": "Raigad",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Rudrapur",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Silvassa",
+          "district": "",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Sri City",
+          "district": "",
+          "state": "Andhra Pradesh",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Taloja",
+          "district": "Raigad",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "itc-packaging",
+      "name": "ITC Limited",
+      "aliases": [
+        "ITC Packaging",
+        "ITC Packaging and Printing Business",
+        "ITC PPB",
+        "ITC"
+      ],
+      "category": "printing",
+      "products": [
+        "Printing",
+        "Paperboard packaging",
+        "Flexible packaging"
+      ],
+      "website": "https://itcportal.com/",
+      "source": "https://packaging.itcportal.com/Contact",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Chennai",
+          "district": "",
+          "state": "Tamil Nadu",
+          "country": "India",
+          "division": "Packaging and printing",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Haridwar",
+          "district": "Haridwar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "Packaging and printing",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Munger",
+          "district": "Munger",
+          "state": "Bihar",
+          "country": "India",
+          "division": "Packaging and printing",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Nadiad",
+          "district": "Kheda",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Packaging and printing",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "jindalpoly",
+      "name": "Jindal Poly Films Limited",
+      "aliases": [
+        "JPFL",
+        "Jindal Poly Films",
+        "Jindal Polyfilms",
+        "Jindal Poly Films Ltd"
+      ],
+      "category": "film",
+      "products": [
+        "PET films",
+        "OPP films"
+      ],
+      "website": "https://www.jindalpoly.com/",
+      "source": "https://www.jindalpoly.com/about-us/jindal-group",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Nashik",
+          "district": "Nashik",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Flexible packaging films",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "kanpur-plastipack",
+      "name": "Kanpur Plastipack Limited",
+      "aliases": [
+        "Kanpur Plastipack",
+        "Kanplas",
+        "KPL"
+      ],
+      "category": "flexible",
+      "products": [
+        "FIBC bulk bags",
+        "PP woven sacks",
+        "Woven technical textiles"
+      ],
+      "source": "https://kanplas.com/contact-us",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Kanpur (Panki, D-19/20)",
+          "district": "Kanpur Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://kanplas.com/contact-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The current company directory lists this as Unit I; its FY2025–26 report identifies both manufacturing and registered office at this site."
+          },
+          "address": "D-19–20, Panki Industrial Area, Kanpur"
+        },
+        {
+          "city": "Kanpur (Udyog Kunj)",
+          "district": "Kanpur Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://kanplas.com/contact-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The current company directory identifies Unit II as a bag and FIBC finishing facility."
+          },
+          "address": "A-1/A-2, Udyog Kunj, Panki Industrial Area, Kanpur"
+        },
+        {
+          "city": "Shyampur (Raipur, Unit III)",
+          "district": "Kanpur Dehat",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://kanplas.com/contact-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The current company directory lists the active extrusion and weaving unit at Shyampur, Raipur, PIN 209304. This listing is not the closed CPP division."
+          },
+          "address": "Gajner Road, Shyampur, Raipur, Tehsil Akbarpur, 209304"
+        },
+        {
+          "city": "Kanpur (Panki, D-6)",
+          "district": "Kanpur Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://kanplas.com/contact-us",
+            "kind": "explicit-manufacturing",
+            "fact": "The current company directory identifies Unit IV at D-6 as bag and FIBC manufacturing."
+          },
+          "address": "D-6, Site II, Panki Industrial Area, Kanpur"
+        }
+      ],
+      "website": "https://www.kanplas.com/"
+    },
+    {
+      "id": "mamata",
+      "name": "Mamata Machinery Limited",
+      "aliases": [
+        "Mamata Machinery",
+        "Mamata"
+      ],
+      "category": "machinery",
+      "products": [
+        "Bag-making machines",
+        "Flexible packaging machinery"
+      ],
+      "website": "https://www.mamata.com/",
+      "source": "https://www.mamata.com/investors/Investor-Meet/Q4FY26-Deck_30.05.26.pdf#page=16",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Moraiya (Sanand)",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Packaging machinery",
+          "kind": "manufacturing",
+          "source": "https://www.mamata.com/contact-us.html"
+        }
+      ]
+    },
+    {
+      "id": "moldtek",
+      "name": "Mold-Tek Packaging Limited",
+      "aliases": [
+        "Moldtek Packaging",
+        "Mold-Tek",
+        "Mold Tek"
+      ],
+      "category": "rigid",
+      "products": [
+        "Rigid plastic containers",
+        "Injection-moulded packaging"
+      ],
+      "website": "https://www.moldtekpackaging.com/",
+      "source": "https://www.moldtekpackaging.com/contact.html",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Annaram (Unit 1)",
+          "district": "Sangareddy",
+          "state": "Telangana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/corporate/MOLDTKPAC_29082026232838_SE_Intimation.pdf#page=70",
+            "kind": "explicit-manufacturing",
+            "fact": "FY2025–26 exchange filing confirms active manufacturing consolidation at Annaram Unit 1. It separately identifies Units 2, 4 and 6 as discontinued."
+          }
+        },
+        {
+          "city": "Sultanpur (Unit 10)",
+          "district": "Sangareddy",
+          "state": "Telangana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://nsearchives.nseindia.com/corporate/MOLDTKPAC_29082026232838_SE_Intimation.pdf#page=70",
+            "kind": "explicit-manufacturing",
+            "fact": "FY2025–26 exchange filing identifies Sultanpur Unit 10 as a retained manufacturing location."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nichrome",
+      "name": "Nichrome India Limited",
+      "aliases": [
+        "Nichrome",
+        "Nichrome India Ltd"
+      ],
+      "category": "machinery",
+      "products": [
+        "Packaging machines",
+        "Form-fill-seal machinery"
+      ],
+      "website": "https://www.nichrome.com/",
+      "source": "https://www.nichrome.com/contactus.php",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Wing (Shirwal)",
+          "district": "Satara",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Packaging machinery",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Pune",
+          "district": "Pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Head office",
+          "kind": "office"
+        }
+      ]
+    },
+    {
+      "id": "ocular-holography-films",
+      "name": "Ocular Holography Films Private Limited",
+      "aliases": [
+        "Ocular Holography",
+        "Ocular Holography Films"
+      ],
+      "category": "film",
+      "products": [
+        "Holographic packaging films",
+        "Metallized films",
+        "Embossed films"
+      ],
+      "source": "https://www.ocularholography.in/holographic-films/",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Greater Noida (Kasna)",
+          "district": "Gautam Buddha Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.ocularholography.in/contact/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company identifies D-150 as its factory. Its films page separately confirms in-house metallizing and embossing. Its two PIN values conflict, so neither was copied."
+          },
+          "address": "D-150, Site V, Kasna Industrial Area, Greater Noida"
+        }
+      ],
+      "website": "https://www.ocularholography.in/"
+    },
+    {
+      "id": "orient-press",
+      "name": "Orient Press Limited",
+      "aliases": [
+        "Orient Press Ltd.",
+        "Orient Press"
+      ],
+      "category": "printing",
+      "products": [
+        "Printed flexible packaging",
+        "Folding cartons",
+        "Commercial printing"
+      ],
+      "website": "https://www.orientpressltd.com/",
+      "source": "https://www.orientpressltd.com/infrastructure",
+      "verifiedOn": "2026-12-11",
+      "identityEvidence": {
+        "url": "https://www.orientpressltd.com/about-us",
+        "fact": "Primary company material identifies Orient Press Limited and describes its printing and flexible packaging operations."
+      },
+      "locations": [
+        {
+          "city": "Mumbai",
+          "district": "Mumbai City",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.orientpressltd.com/infrastructure",
+            "kind": "explicit-manufacturing",
+            "fact": "The site identifies a Mumbai industrial-estate factory, separate from the marketing office."
+          }
+        },
+        {
+          "city": "Boisar (Tarapur L-31)",
+          "district": "Palghar",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.orientpressltd.com/infrastructure",
+            "kind": "explicit-manufacturing",
+            "fact": "Official infrastructure list records this as a distinct Tarapur factory plot."
+          }
+        },
+        {
+          "city": "Boisar (Tarapur G-73)",
+          "district": "Palghar",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.orientpressltd.com/infrastructure",
+            "kind": "explicit-manufacturing",
+            "fact": "Official infrastructure list records a second factory at a different Tarapur plot."
+          }
+        },
+        {
+          "city": "Silvassa (Sayali)",
+          "district": "Dadra and Nagar Haveli",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.orientpressltd.com/infrastructure",
+            "kind": "explicit-manufacturing",
+            "fact": "Official infrastructure list includes the Sayali factory site in Silvassa."
+          }
+        },
+        {
+          "city": "Greater Noida",
+          "district": "Gautam Buddha Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.orientpressltd.com/infrastructure",
+            "kind": "explicit-manufacturing",
+            "fact": "The company labels the Ecotech Extension site as a manufacturing unit."
+          }
+        },
+        {
+          "city": "Mumbai",
+          "district": "Mumbai Suburban",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "office",
+          "source": "https://www.orientpressltd.com/infrastructure"
+        },
+        {
+          "city": "Bengaluru",
+          "district": "Bengaluru Urban",
+          "state": "Karnataka",
+          "country": "India",
+          "kind": "office",
+          "source": "https://www.orientpressltd.com/infrastructure"
+        },
+        {
+          "city": "Ahmedabad",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "office",
+          "source": "https://www.orientpressltd.com/infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "paharpur",
+      "name": "Paharpur 3P",
+      "aliases": [
+        "Paharpur",
+        "Paharpur 3P Packaging"
+      ],
+      "category": "flexible",
+      "products": [
+        "Flexible packaging",
+        "Pouches"
+      ],
+      "website": "https://paharpur3p.com/",
+      "source": "https://paharpur3p.com/contact-us",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Sri City",
+          "district": "",
+          "state": "Andhra Pradesh",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Sahibabad",
+          "district": "Ghaziabad",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Manesar",
+          "district": "Gurugram",
+          "state": "Haryana",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "parksons",
+      "name": "Parksons Packaging Limited",
+      "aliases": [
+        "Parksons Packaging",
+        "Parksons",
+        "Parksons Packaging Ltd"
+      ],
+      "category": "paper",
+      "products": [
+        "Folding cartons",
+        "Paperboard packaging"
+      ],
+      "website": "https://parksonspackaging.com/",
+      "source": "https://parksonspackaging.com/locations/",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Nani Daman (Daman Unit 1)",
+          "district": "Daman",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Kachigam (Daman Unit 2)",
+          "district": "Daman",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Chakan",
+          "district": "Pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Motaponda",
+          "district": "Valsad",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Pantnagar (Unit 1)",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Pantnagar (Unit 2)",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Sri City",
+          "district": "",
+          "state": "Andhra Pradesh",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Mapusa",
+          "district": "North Goa",
+          "state": "Goa",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "polyplex",
+      "name": "Polyplex Corporation Limited",
+      "aliases": [
+        "Polyplex",
+        "Polyplex Corp",
+        "PCL"
+      ],
+      "category": "film",
+      "products": [
+        "PET film",
+        "BOPP",
+        "Metallized films",
+        "Coated films"
+      ],
+      "website": "https://www.polyplex.com/",
+      "source": "https://www.polyplex.com/global-presence",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Khatima",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "PET and coated films",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Bazpur",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "PET and BOPP films",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "pyramid-technoplast",
+      "name": "Pyramid Technoplast Limited",
+      "aliases": [
+        "Pyramid Technoplast",
+        "Pyramid Technoplast Pvt Ltd"
+      ],
+      "category": "rigid",
+      "products": [
+        "Plastic drums",
+        "Intermediate bulk containers",
+        "Steel drums"
+      ],
+      "source": "https://nsearchives.nseindia.com/corporate/PYRAMIDTECHNO_06112026124554_Covering_with_Presentation.pdf#page=36",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Silvassa (Kharadpada, Unit I)",
+          "district": "Dadra and Nagar Haveli",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://pyramidtechnoplast.com/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company directory separately lists the Unit I Kharadpada site, part of the eight-unit manufacturing list in the November 2026 investor presentation."
+          },
+          "address": "Survey 82/3/2/2, Kharadpada, Silvassa"
+        },
+        {
+          "city": "Silvassa (Athal, Unit II)",
+          "district": "Dadra and Nagar Haveli",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://pyramidtechnoplast.com/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company directory separately lists Unit II at Athal."
+          },
+          "address": "Survey 261/1/3, Athal, Silvassa"
+        },
+        {
+          "city": "Vilayat (Unit III)",
+          "district": "Bharuch",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://pyramidtechnoplast.com/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company directory assigns Unit III to distinct Vilayat plot E-39; the November 2026 investor presentation lists the Vilayat units as manufacturing."
+          },
+          "address": "Plot E-39, Vilayat GIDC, Taluka Vagra, Bharuch"
+        },
+        {
+          "city": "Vilayat (Unit IV)",
+          "district": "Bharuch",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://pyramidtechnoplast.com/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company directory assigns Unit IV to distinct Vilayat plot E-38; the November 2026 investor presentation lists the Vilayat units as manufacturing."
+          },
+          "address": "Plot E-38, Vilayat GIDC, Taluka Vagra, Bharuch"
+        },
+        {
+          "city": "Vilayat (Unit V)",
+          "district": "Bharuch",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://pyramidtechnoplast.com/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company directory assigns Unit V to distinct Vilayat plot E-25; the November 2026 investor presentation lists the Vilayat units as manufacturing."
+          },
+          "address": "Plot E-25, Vilayat GIDC, Taluka Vagra, Bharuch"
+        },
+        {
+          "city": "Vilayat (Unit VI)",
+          "district": "Bharuch",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://pyramidtechnoplast.com/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company directory assigns Unit VI to distinct Vilayat plot E-48; the November 2026 investor presentation lists the Vilayat units as manufacturing."
+          },
+          "address": "Plot E-48, Vilayat GIDC, Taluka Vagra, Bharuch"
+        },
+        {
+          "city": "Vilayat (Unit VII)",
+          "district": "Bharuch",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://pyramidtechnoplast.com/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company directory assigns Unit VII to distinct Vilayat plot E-19; the November 2026 investor presentation lists the Vilayat units as manufacturing."
+          },
+          "address": "Plot E-19, Vilayat GIDC, Taluka Vagra, Bharuch"
+        },
+        {
+          "city": "Khanivali (Wada, Unit VIII)",
+          "district": "Palghar",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://pyramidtechnoplast.com/contact-us/",
+            "kind": "explicit-manufacturing",
+            "fact": "The official company directory gives the separate Unit VIII address and the November 2026 filing lists Wada among manufacturing locations."
+          },
+          "address": "Gat 420/1–3, Khanivali, Wada"
+        }
+      ],
+      "website": "https://pyramidtechnoplast.com/"
+    },
+    {
+      "id": "safepack",
+      "name": "Safepack Industries Limited",
+      "aliases": [
+        "Safepack",
+        "Safepack Industries"
+      ],
+      "category": "other",
+      "products": [
+        "Protective packaging",
+        "VCI packaging",
+        "Industrial laminates"
+      ],
+      "website": "https://safepack.com/",
+      "source": "https://safepack.com/wp-content/uploads/2026/02/Profile-Safepack-Industries-Ltd.pdf#page=10",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Shiroli (Khed)",
+          "district": "Pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://safepack.shop/policies/contact-information",
+            "kind": "explicit-manufacturing",
+            "fact": "The company explicitly labels Shiroli as its manufacturing unit, separate from its Pune office."
+          },
+          "address": "Gate 1093/1094, Village Shiroli, Khed"
+        }
+      ]
+    },
+    {
+      "id": "shako",
+      "name": "Shako Flexipack Private Limited",
+      "aliases": [
+        "Shako Flexipack",
+        "Shakoflex",
+        "Shako Flexipack Pvt Ltd"
+      ],
+      "category": "flexible",
+      "products": [
+        "Flexible packaging",
+        "Pouches",
+        "Laminates"
+      ],
+      "website": "https://shakoflex.com/",
+      "source": "https://shakoflex.com/contact-us/",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Rajpur (Unit I)",
+          "district": "Mehsana",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Rajpur (Unit II)",
+          "district": "Mehsana",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "shrinath-rotopack",
+      "name": "Shrinath Rotopack Private Limited",
+      "aliases": [
+        "Shrinath Rotopack",
+        "Shrinath Rotopack Pvt Ltd",
+        "SRPL"
+      ],
+      "category": "flexible",
+      "products": [
+        "Flexible laminates",
+        "Pouches",
+        "Barrier films"
+      ],
+      "source": "https://www.slplindia.com/contact.html",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Mankhal (Maheshwaram, Unit I)",
+          "district": "Rangareddy",
+          "state": "Telangana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.slplindia.com/contact.html",
+            "kind": "explicit-manufacturing",
+            "fact": "The official page identifies this site as Manufacturing Unit I."
+          },
+          "address": "Plot 20, IDA Mankhal, Maheshwaram"
+        },
+        {
+          "city": "Burgul (Farooqnagar, Unit III)",
+          "district": "Rangareddy",
+          "state": "Telangana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.slplindia.com/contact.html",
+            "kind": "explicit-manufacturing",
+            "fact": "The company identifies Burgul as a manufacturing unit. The pollution-control filing corroborates the same village and contemporary Rangareddy district."
+          },
+          "address": "Burgul, Farooqnagar"
+        }
+      ],
+      "website": "https://www.slplindia.com/"
+    },
+    {
+      "id": "siegwerk",
+      "name": "Siegwerk",
+      "aliases": [
+        "Siegwerk India",
+        "Siegwerk Druckfarben",
+        "Hi-Tech Inks"
+      ],
+      "category": "materials",
+      "products": [
+        "Printing inks",
+        "Coatings"
+      ],
+      "website": "https://www.siegwerk.com/",
+      "source": "https://www.siegwerk.com/en/company/locations.html",
+      "verifiedOn": "2026-12-11",
+      "locations": []
+    },
+    {
+      "id": "skanem",
+      "name": "Skanem",
+      "aliases": [
+        "Skanem India",
+        "Interlabels",
+        "Skanem Interlabels"
+      ],
+      "category": "printing",
+      "products": [
+        "Printed labels",
+        "Product decoration"
+      ],
+      "website": "https://skanem.com/",
+      "source": "https://skanem.com/contact",
+      "verifiedOn": "2026-12-11",
+      "locations": []
+    },
+    {
+      "id": "srf",
+      "name": "SRF Limited",
+      "aliases": [
+        "SRF",
+        "SRF Ltd"
+      ],
+      "category": "film",
+      "products": [
+        "Packaging films",
+        "BOPET",
+        "BOPP",
+        "Coated film"
+      ],
+      "website": "https://www.srf.com/",
+      "source": "https://www.srf.com/annual-report-2024-25/manufactured-capital.html",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Kashipur",
+          "district": "Udham Singh Nagar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "Packaging films",
+          "source": "https://www.srf.com/wp-content/uploads/2024/06/SRF-Limited-2023-24_CTC-Final_interactive.pdf#page=110",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Pithampur (Indore SEZ)",
+          "district": "Dhar",
+          "state": "Madhya Pradesh",
+          "country": "India",
+          "division": "Packaging films",
+          "source": "https://www.srf.com/wp-content/uploads/2024/06/SRF-Limited-2023-24_CTC-Final_interactive.pdf#page=110",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "ssf-plastics-india",
+      "name": "SSF Plastics India Limited",
+      "aliases": [
+        "SSF Plastics",
+        "SSF Plastics India"
+      ],
+      "category": "rigid",
+      "products": [
+        "Rigid plastic bottles",
+        "Containers",
+        "Caps and closures",
+        "Tubs"
+      ],
+      "website": "https://www.ssfplastics.com/",
+      "source": "https://www.ssfplastics.com/about/",
+      "verifiedOn": "2026-12-11",
+      "identityEvidence": {
+        "url": "https://www.ssfplastics.com/about/",
+        "fact": "The company identifies SSF Plastics India Limited and describes its manufacture of rigid packaging."
+      },
+      "locations": [
+        {
+          "city": "Daman",
+          "district": "Daman",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.ssfplastics.com/about/",
+            "kind": "explicit-manufacturing",
+            "fact": "Company disclosures identify Daman as a manufacturing location. Multiple facilities are grouped under this verified locality."
+          }
+        },
+        {
+          "city": "Baddi",
+          "district": "",
+          "state": "Himachal Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.ssfplastics.com/about/",
+            "kind": "explicit-manufacturing",
+            "fact": "Company disclosures identify Baddi as a manufacturing location. Multiple facilities are grouped under this verified locality."
+          }
+        },
+        {
+          "city": "Dehradun",
+          "district": "",
+          "state": "Uttarakhand",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.ssfplastics.com/about/",
+            "kind": "explicit-manufacturing",
+            "fact": "Company disclosures identify Dehradun as a manufacturing location. Multiple facilities are grouped under this verified locality."
+          }
+        },
+        {
+          "city": "Hosur",
+          "district": "",
+          "state": "Tamil Nadu",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.ssfplastics.com/about/",
+            "kind": "explicit-manufacturing",
+            "fact": "Company disclosures identify one manufacturing facility in Hosur."
+          }
+        },
+        {
+          "city": "Pardi",
+          "district": "",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.ssfplastics.com/about/",
+            "kind": "explicit-manufacturing",
+            "fact": "Company disclosures identify one manufacturing facility in Pardi."
+          }
+        },
+        {
+          "city": "Hyderabad",
+          "district": "",
+          "state": "Telangana",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.ssfplastics.com/about/",
+            "kind": "explicit-manufacturing",
+            "fact": "Company disclosures identify one manufacturing facility in Hyderabad."
+          }
+        }
+      ]
+    },
+    {
+      "id": "supack-industries",
+      "name": "Supack Industries Pvt. Ltd.",
+      "aliases": [
+        "Supack Industries Private Limited",
+        "Supack"
+      ],
+      "category": "paper",
+      "products": [
+        "Corrugated boxes",
+        "Corrugated board"
+      ],
+      "website": "https://www.supack.com/",
+      "source": "https://www.supack.com/about/",
+      "verifiedOn": "2026-12-11",
+      "identityEvidence": {
+        "url": "https://www.supack.com/about/",
+        "fact": "The company identifies Supack Industries Pvt. Ltd. as the producer operating its Rajkot corrugated packaging plant."
+      },
+      "locations": [
+        {
+          "city": "Haripar (Pal)",
+          "district": "Rajkot",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.supack.com/contact/",
+            "kind": "explicit-manufacturing",
+            "fact": "The Haripar (Pal) site is listed as the factory, separate from the Rajkot city office."
+          }
+        },
+        {
+          "city": "Rajkot",
+          "district": "Rajkot",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "office",
+          "source": "https://www.supack.com/contact/"
+        }
+      ]
+    },
+    {
+      "id": "suraksha-packers",
+      "name": "Suraksha Packers",
+      "aliases": [
+        "Suraksha Packers Pune",
+        "Suraksha Packers (Partnership)"
+      ],
+      "category": "paper",
+      "products": [
+        "Corrugated packaging"
+      ],
+      "source": "https://wicma.com/membership/member_details.php?idval=1895",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Chinchwad (Pune)",
+          "district": "Pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://wicma.com/membership/member_details.php?idval=1895",
+            "kind": "explicit-manufacturing",
+            "fact": "The packaging trade association identifies this factory for the separately listed partnership operator."
+          },
+          "address": "D-1 Block, Plot 19/21, MIDC Chinchwad"
+        }
+      ],
+      "identityEvidence": {
+        "url": "https://nsearchives.nseindia.com/corporate/JKPAPER_18052026200732_Results.pdf#page=14",
+        "fact": "Audited FY26 consolidated results identify a partnership controlled by Borkar. It is not the separately named private limited company."
+      }
+    },
+    {
+      "id": "tapadia-polyesters",
+      "name": "Tapadia Polyesters Private Limited",
+      "aliases": [
+        "Tapadia Polyesters",
+        "Tapadia Polyester"
+      ],
+      "category": "film",
+      "products": [
+        "BOPET films",
+        "Polyester packaging films"
+      ],
+      "source": "https://www.careratings.com/upload/CompanyFiles/PR/202603130317_Tapadia_Polyesters_Private_Limited.pdf#page=1",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Butibori MIDC (Nagpur)",
+          "district": "Nagpur",
+          "state": "Maharashtra",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.ecmpcb.in/cms?per_page=5585",
+            "kind": "regulatory-location-and-operating-report",
+            "fact": "The Maharashtra pollution-control consent record links the surveyed Butibori plot group to this company. CARE explicitly reported an operating Nagpur manufacturing facility and reaffirmed a business rating in March 2026. The plot group is counted as one location."
+          },
+          "address": "Butibori MIDC, Nagpur"
+        }
+      ]
+    },
+    {
+      "id": "tcpl",
+      "name": "TCPL Packaging Limited",
+      "aliases": [
+        "TCPL",
+        "Twenty-First Century Printers",
+        "TCPL Packaging"
+      ],
+      "category": "paper",
+      "products": [
+        "Folding cartons",
+        "Flexible packaging",
+        "Paperboard"
+      ],
+      "website": "https://www.tcpl.in/",
+      "source": "https://www.tcpl.in/contact-us/",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Silvassa (Masat)",
+          "district": "",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "division": "Cartons",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Silvassa (Dapada)",
+          "district": "",
+          "state": "Dadra and Nagar Haveli and Daman and Diu",
+          "country": "India",
+          "division": "Flexible packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Haridwar",
+          "district": "Haridwar",
+          "state": "Uttarakhand",
+          "country": "India",
+          "division": "Packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Chaygaon (Guwahati)",
+          "district": "Kamrup",
+          "state": "Assam",
+          "country": "India",
+          "division": "Packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Kundaim (Ponda)",
+          "district": "South Goa",
+          "state": "Goa",
+          "country": "India",
+          "division": "Packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Vengal (Chennai region)",
+          "district": "Tiruvallur",
+          "state": "Tamil Nadu",
+          "country": "India",
+          "division": "Packaging",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Greater Noida",
+          "district": "Gautam Buddha Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "division": "Creative Offset Printers",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "toppan-speciality-films",
+      "name": "Toppan Speciality Films Private Limited",
+      "aliases": [
+        "Toppan Speciality Films",
+        "Max Speciality Films Private Limited",
+        "Max Speciality Films"
+      ],
+      "category": "film",
+      "products": [
+        "BOPP films",
+        "CPP films",
+        "Metallized films"
+      ],
+      "source": "https://toppan-specialityfilms.com/public/assets/pdf/certificates/ISO9001.pdf#page=1",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Rail Majra (Balachaur)",
+          "district": "Shaheed Bhagat Singh Nagar",
+          "state": "Punjab",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://toppan-specialityfilms.com/public/assets/pdf/certificates/ISO9001.pdf#page=1",
+            "kind": "explicit-manufacturing",
+            "fact": "The plant certificate identifies film manufacture in Rail Majra, Balachaur."
+          },
+          "address": "Village Rail Majra, Tehsil Balachaur"
+        }
+      ],
+      "website": "https://toppan-specialityfilms.com/",
+      "identityEvidence": {
+        "url": "https://toppan-specialityfilms.com/public/assets/pdf/compliance/Notice_Convening_12th_Annual_General_Meeting.pdf#page=1",
+        "fact": "The company AGM notice states the former legal name Max Speciality Films Private Limited."
+      }
+    },
+    {
+      "id": "uflex",
+      "name": "UFlex Limited",
+      "aliases": [
+        "UFlex",
+        "Uflex Ltd",
+        "Flex Industries Limited",
+        "Flex Industries"
+      ],
+      "category": "flexible",
+      "products": [
+        "Flexible packaging",
+        "Packaging films",
+        "PET resin",
+        "Aseptic cartons",
+        "Holography",
+        "Inks and adhesives"
+      ],
+      "website": "https://www.uflexltd.com/",
+      "source": "https://beta.uflexltd.com/media/pdf/financials/annual-reports/UFLEX-AR-2025-26.pdf#page=25",
+      "verifiedOn": "2026-12-11",
+      "locations": [
+        {
+          "city": "Noida",
+          "district": "Gautam Buddha Nagar",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "division": "Films and flexible packaging",
+          "source": "https://www.uflexltd.com/pdf/announcements/2026/SIGNED_UFLEX_NSEBSE_AMIP_29SEP26.pdf#page=13",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Jammu (Bari Brahmana)",
+          "district": "Samba",
+          "state": "Jammu and Kashmir",
+          "country": "India",
+          "division": "Flexible packaging",
+          "source": "https://www.uflexltd.com/pdf/announcements/2026/SIGNED_UFLEX_NSEBSE_AMIP_29SEP26.pdf#page=13",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Sanand",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "country": "India",
+          "division": "Aseptic liquid packaging",
+          "source": "https://www.uflexltd.com/pdf/announcements/2026/SIGNED_UFLEX_NSEBSE_AMIP_29SEP26.pdf#page=13",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Dharwad",
+          "district": "Dharwad",
+          "state": "Karnataka",
+          "country": "India",
+          "division": "Packaging films",
+          "source": "https://www.uflexltd.com/pdf/announcements/2026/SIGNED_UFLEX_NSEBSE_AMIP_29SEP26.pdf#page=13",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Panipat",
+          "district": "Panipat",
+          "state": "Haryana",
+          "country": "India",
+          "division": "PET resin",
+          "source": "https://www.uflexltd.com/pdf/announcements/2026/SIGNED_UFLEX_NSEBSE_AMIP_29SEP26.pdf#page=13",
+          "kind": "manufacturing"
+        },
+        {
+          "city": "Malanpur",
+          "district": "Bhind",
+          "state": "Madhya Pradesh",
+          "country": "India",
+          "division": "",
+          "kind": "manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "vacmet-india",
+      "name": "Vacmet India Limited",
+      "aliases": [
+        "Vacmet India",
+        "Vacmet"
+      ],
+      "category": "film",
+      "products": [
+        "BOPET films",
+        "BOPP films",
+        "Metallized films",
+        "Coated films"
+      ],
+      "source": "https://www.vpipl.co.in/index.php",
+      "verifiedOn": "2026-12-13",
+      "locations": [
+        {
+          "city": "Mathura (Unit 2)",
+          "district": "Mathura",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.vpipl.co.in/Vacmet_Sustainability_Report_2022-23.pdf#page=78",
+            "kind": "explicit-manufacturing",
+            "fact": "The independent assurance statement embedded in the company report identifies Unit 2 as a Mathura production site."
+          }
+        },
+        {
+          "city": "Mathura (Unit 3)",
+          "district": "Mathura",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.vpipl.co.in/Vacmet_Sustainability_Report_2022-23.pdf#page=78",
+            "kind": "explicit-manufacturing",
+            "fact": "The independent assurance statement embedded in the company report identifies Unit 3 as a Mathura production site."
+          }
+        },
+        {
+          "city": "Mathura (Unit 4)",
+          "district": "Mathura",
+          "state": "Uttar Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.vpipl.co.in/Vacmet_Sustainability_Report_2022-23.pdf#page=78",
+            "kind": "explicit-manufacturing",
+            "fact": "The independent assurance statement embedded in the company report identifies Unit 4 as a Mathura production site."
+          }
+        },
+        {
+          "city": "Ujjaini (Dhar, Unit 5)",
+          "district": "Dhar",
+          "state": "Madhya Pradesh",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.vpipl.co.in/Vacmet_Sustainability_Report_2022-23.pdf#page=78",
+            "kind": "explicit-manufacturing",
+            "fact": "The company report identifies Unit 5 in Ujjaini as a separate production site; the Madhya Pradesh monitoring agency lists the Dhar unit."
+          }
+        }
+      ],
+      "website": "https://www.vpipl.co.in/"
+    },
+    {
+      "id": "vimalachal-print-pack",
+      "name": "Vimalachal Print & Pack Pvt. Ltd.",
+      "aliases": [
+        "VPPL",
+        "Vimalachal Print and Pack Private Limited"
+      ],
+      "category": "flexible",
+      "products": [
+        "Printed films",
+        "Flexible laminates",
+        "Pouches"
+      ],
+      "website": "https://www.vimalachal.com/",
+      "source": "https://www.vimalachal.com/",
+      "verifiedOn": "2026-12-11",
+      "identityEvidence": {
+        "url": "https://www.vimalachal.com/about.html",
+        "fact": "The company's history identifies Vimalachal Print & Pack Pvt. Ltd. and its flexible packaging operations."
+      },
+      "locations": [
+        {
+          "city": "Changodar",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.vimalachal.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company lists Changodar among its manufacturing plants."
+          }
+        },
+        {
+          "city": "Moraiya",
+          "district": "Ahmedabad",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.vimalachal.com/",
+            "kind": "explicit-manufacturing",
+            "fact": "The company lists a manufacturing plant in Moraiya and identifies the district in its contact information."
+          }
+        },
+        {
+          "city": "Rajoda",
+          "district": "",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.vimalachal.com/about.html",
+            "kind": "explicit-manufacturing",
+            "fact": "The company describes its manufacturing expansion at Rajoda, Gujarat."
+          }
+        },
+        {
+          "city": "Dholka",
+          "district": "",
+          "state": "Gujarat",
+          "country": "India",
+          "kind": "manufacturing",
+          "evidence": {
+            "url": "https://www.vimalachal.com/about.html",
+            "kind": "explicit-manufacturing",
+            "fact": "The company records production of flexible packaging at Dholka, Gujarat."
+          }
+        }
+      ]
+    }
+  ]
+}
