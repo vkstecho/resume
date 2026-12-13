@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "release": "2026-12-11.3",
-  "file": "companies-2026-12-11.3-179290d5cb71.json",
-  "bytes": 37155,
-  "sha256": "179290d5cb7144173eed9e7a30790bd4ae50813be0e36e2643f01b3a4291c3e5",
-  "companies": 31,
-  "plants": 109,
-  "asOf": "2026-12-11"
+  "release": "2026-12-13.1",
+  "file": "companies-2026-12-13.1-3756d3d2a703.json",
+  "bytes": 80941,
+  "sha256": "3756d3d2a703636b4f66222d57688b99208209a019ca6c1d508b3cd4188ca76f",
+  "companies": 41,
+  "plants": 145,
+  "asOf": "2026-12-13"
 }
